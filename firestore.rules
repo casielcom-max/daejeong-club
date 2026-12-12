@@ -10,15 +10,19 @@ service cloud.firestore {
     match /posts/{id} {
       allow read: if true;
 
-      allow create: if request.resource.data.board in ['apps','tinker','model3d','pc','activity','chat']
+      allow create: if request.resource.data.board in ['apps','tinker','model3d','pc','activity','docs','chat']
         && request.resource.data.keys().hasOnly(['board','title','author','category','link','parts','status','desc','caption','images','likes','createdAt','batch'])
         && request.resource.data.likes == 0
         && request.resource.data.images.size() <= 6;
 
-      // 좋아요는 누구나 +1만, 3D 출력 상태는 선생님만
+      // 좋아요: 누구나 +1만
+      // 3D 출력 상태·문서 확인 도장·선생님 한마디: 선생님만
+      // 문서 고치기: 선생님이 '확인 완료'하기 전까지만
       allow update: if (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
                         && request.resource.data.likes == resource.data.likes + 1)
-                    || (isTeacher() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']));
+                    || (isTeacher() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','caption','title','desc','images']))
+                    || (resource.data.board == 'docs' && resource.data.status == '제출'
+                        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title','desc','images']));
 
       allow delete: if isTeacher();
     }

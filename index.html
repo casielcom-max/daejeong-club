@@ -248,6 +248,65 @@ dialog::backdrop{background:rgba(58,51,64,.4)}
 
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#3a3340;color:#fff;padding:12px 20px;border-radius:999px;font-size:15px;font-family:Jua,sans-serif;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%)}
+/* docs */
+.tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin:0 0 30px}
+.tpl{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--pop);display:flex;flex-direction:column;transition:transform .2s}
+.tpl:hover{transform:translateY(-4px) rotate(.5deg)}
+.tpl .band{background:var(--tc);padding:16px 16px 12px;display:flex;align-items:center;gap:10px}
+.tpl .band span{font-size:34px;width:54px;height:54px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.06)}
+.tpl .band b{font-family:Jua,sans-serif;font-weight:400;font-size:20px}
+.tpl p{margin:0;padding:12px 16px 4px;font-size:14px;color:#5d5462;line-height:1.55;flex:1}
+.tpl .sec{padding:0 16px 8px;font-size:12.5px;color:var(--muted)}
+.tpl .go{margin:6px 16px 16px}
+.doc-card .cover{aspect-ratio:auto;height:118px;border:0;width:100%;cursor:pointer;display:flex;align-items:center;gap:12px;padding:0 18px;text-align:left;background:var(--tc) repeating-linear-gradient(transparent 0 22px,rgba(255,255,255,.45) 22px 24px)}
+.doc-card .cover span{font-size:40px}
+.doc-card .cover b{font-family:Jua,sans-serif;font-weight:400;font-size:17px;color:#3a3340}
+.stamp{display:inline-block;font-family:Jua,sans-serif;color:#e0475f;border:3px solid #e0475f;border-radius:50%;padding:10px 8px;transform:rotate(-14deg);font-size:15px;line-height:1.1;text-align:center}
+.doc-dlg{width:min(860px,96vw)}
+.paper{background:#fff;background-image:linear-gradient(90deg,transparent 46px,#ffd1df 46px 48px,transparent 48px);border-radius:8px}
+.doc-dlg .dlg-body{max-height:calc(92vh - 150px)}
+.doc-title{font-family:Jua,sans-serif;font-size:26px;border:0!important;border-bottom:3px dashed #ffd1df!important;border-radius:0!important;padding:8px 2px!important;background:transparent!important;width:100%;outline:none}
+.doc-meta{display:flex;gap:12px;flex-wrap:wrap}
+.doc-meta label{display:flex;align-items:center;gap:6px;font-family:Jua,sans-serif;font-size:15px;color:#4d4552}
+.doc-meta input{border:2.5px solid var(--line);border-radius:12px;padding:7px 10px;background:#fffdfb;outline:none;width:auto}
+.dsec{background:#fffdfa;border:2.5px solid #f3eadf;border-radius:18px;padding:12px 14px}
+.dsec>.lb2{font-family:Jua,sans-serif;font-size:17px;color:var(--g900);display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.dsec .hint2{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+.dsec textarea,.dsec input[type=text]{width:100%;border:2px solid #efe6dc;border-radius:12px;padding:9px 11px;background:#fff;outline:none;line-height:1.6}
+.dsec textarea{min-height:84px;resize:vertical}
+.dsec textarea:focus,.dsec input:focus{border-color:var(--pink)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0 6px}
+.tbl th{font-family:Jua,sans-serif;font-weight:400;font-size:14px;color:#6b5f70;text-align:left;padding:0 4px}
+.tbl td{padding:0 3px}
+.tbl input{padding:7px 9px!important}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;gap:5px;align-items:center;background:#fff;border:2px solid #efe6dc;border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer}
+.checks label:has(input:checked){background:var(--yellow);border-color:#f0c23b}
+.saved{font-size:12.5px;color:var(--muted);margin-right:auto;align-self:center}
+.docview{background:#fff;width:min(860px,100%);max-height:92vh;overflow:auto;border-radius:22px;padding:28px 30px 30px 62px;position:relative;color:var(--ink);background-image:linear-gradient(90deg,transparent 36px,#ffd1df 36px 38px,transparent 38px)}
+.docview .dtag{font-family:Jua,sans-serif;font-size:15px;padding:4px 12px;border-radius:999px;background:var(--tc)}
+.docview h2{font-family:Jua,sans-serif;font-weight:400;font-size:30px;margin:12px 0 6px;color:var(--g900)}
+.docview .dmeta{color:var(--muted);font-size:14px;margin-bottom:18px}
+.docview .stamp{position:absolute;top:22px;right:26px}
+.docview section{margin:0 0 16px}
+.docview section h4{font-family:Jua,sans-serif;font-weight:400;font-size:18px;margin:0 0 6px;color:#4d4552;border-bottom:2px dotted #f0e4ea;padding-bottom:4px}
+.docview section p{margin:0;white-space:pre-wrap;line-height:1.7;font-size:15.5px}
+.docview table{width:100%;border-collapse:collapse;font-size:14.5px}
+.docview th,.docview td{border:2px solid #f0e4ea;padding:6px 9px;text-align:left}
+.docview th{background:#fff6ea;font-family:Jua,sans-serif;font-weight:400}
+.docview .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.docview .imgs img{width:100%;border-radius:14px;border:3px solid #fff;box-shadow:var(--pop)}
+.fb{background:#fff4c8;border:2.5px dashed #f3d36b;border-radius:16px;padding:12px 14px;margin-top:10px}
+.fb b{font-family:Jua,sans-serif;font-weight:400;color:#8a6500}
+.fb textarea{width:100%;margin-top:8px;border:2px solid #f3d36b;border-radius:12px;padding:8px 10px;min-height:64px;outline:none}
+.dbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:2.5px dashed #f0e4ea}
+@media print{
+  body>*:not(#lb){display:none!important}
+  body{background:#fff}
+  #lb{position:static;background:#fff;padding:0;display:block}
+  .docview{max-height:none;box-shadow:none;width:100%;overflow:visible}
+  .no-print{display:none!important}
+}
 footer{text-align:center;color:var(--muted);font-size:14px;padding:24px 20px 40px}
 
 @media (max-width:760px){
@@ -374,6 +433,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:24px 20px 40p
 <footer id="foot"></footer>
 
 <dialog id="dlg"><form id="form" novalidate></form></dialog>
+<dialog id="docDlg" class="doc-dlg"><form id="docForm" class="paper" novalidate></form></dialog>
 <dialog id="ask"><div class="dlg-head"><h3 id="askMsg"></h3></div><div class="dlg-foot"><button type="button" class="btn" id="askNo">취소</button><button type="button" class="btn pink" id="askYes">삭제할래요</button></div></dialog>
 <div class="lb" id="lb" hidden></div>
 <div class="toast" id="toast"></div>
@@ -446,14 +506,19 @@ const BOARDS = {
       { name: "images", label: "사진", type: "images", max: 10, required: true }
     ]
   },
+  docs: {
+    icon: "📝", title: "계획서·보고서", newLabel: "문서",
+    desc: "템플릿을 골라 활동 계획서, 보고서, 기획서, 회의록을 여기서 바로 써요. 쓰는 중에는 자동으로 임시 저장돼요.",
+    fields: []
+  },
   chat: {
     icon: "💬", title: "정보 수업 자료방", newLabel: "메시지",
     desc: "수업 자료와 링크를 나누고, 궁금한 건 바로 물어봐요. 📌 선생님이 고정한 자료는 맨 위에 모여요.",
     fields: []
   }
 };
-const ORDER = ["apps", "tinker", "model3d", "pc", "activity", "chat"];
-const TAB_COLORS = { apps: "#bfe3ff", tinker: "#ffe08a", model3d: "#d8ccff", pc: "#c7efc0", activity: "#ffc9d9", chat: "#ffd8b5" };
+const ORDER = ["apps", "tinker", "model3d", "pc", "activity", "docs", "chat"];
+const TAB_COLORS = { apps: "#bfe3ff", tinker: "#ffe08a", model3d: "#d8ccff", pc: "#c7efc0", activity: "#ffc9d9", docs: "#c4f0ec", chat: "#ffd8b5" };
 
 /* ================= 작은 도구들 ================= */
 const store_ = (s) => ({
@@ -541,7 +606,8 @@ function makeLocalStore() {
       notify(p.board);
     },
     async like(p) { await put({ ...p, likes: (p.likes || 0) + 1 }); notify(p.board); },
-    async setStatus(p, status) { await put({ ...p, status }); notify(p.board); }
+    async setStatus(p, status) { await put({ ...p, status }); notify(p.board); },
+    async update(p, fields) { await put({ ...p, ...fields }); notify(p.board); }
   };
 }
 
@@ -564,6 +630,7 @@ async function makeFirebaseStore(cfg) {
     async remove(p) { await fs.deleteDoc(fs.doc(col, p.id)); },
     async like(p) { await fs.updateDoc(fs.doc(col, p.id), { likes: fs.increment(1) }); },
     async setStatus(p, status) { await fs.updateDoc(fs.doc(col, p.id), { status }); },
+    async update(p, fields) { await fs.updateDoc(fs.doc(col, p.id), fields); },
     async signInTeacher() { const r = await au.signInWithPopup(auth, new au.GoogleAuthProvider()); return r.user.email; },
     async signOut() { try { await au.signOut(auth); } catch {} }
   };
@@ -645,6 +712,7 @@ const findPost = id => (state.posts[state.board] || []).find(p => p.id === id);
 function renderBoard() {
   const b = state.board, def = BOARDS[b], all = state.posts[b];
   if (b === "chat") return renderChat();
+  if (b === "docs") return renderDocs();
   const isSim = b === "tinker" || b === "model3d";
   let h = `<div class="board-head"><div><h2>${def.icon} ${def.title}</h2><p>${def.desc}</p></div>
     ${isSim ? `<a class="btn" href="https://www.tinkercad.com/${b === "tinker" ? "circuits" : "3d-design"}" target="_blank" rel="noopener">🔗 틴커캐드 열기</a>` : ""}
@@ -750,6 +818,247 @@ function simCard(p) {
         ${likeBtn(p)}${delBtn(p)}</div>
     </div></article>`;
 }
+
+const lb = $("#lb"); let lbItems = [], lbI = 0;
+/* ---------- 계획서·보고서 ---------- */
+const TOOLS = ["엔트리", "스크래치", "앱 인벤터", "파이썬", "아두이노", "마이크로비트", "틴커캐드", "3D 프린터", "AI 도구", "기타"];
+const TEMPLATES = {
+  plan: {
+    name: "활동 계획서", icon: "📋", color: "#bfe3ff", titleLabel: "활동명",
+    about: "활동을 시작하기 전에 목표·일정·역할을 정리해요.",
+    sections: [
+      { k: "period", label: "활동 기간", type: "text", ph: "예) 2026. 3. 10. ~ 6. 30. (매주 화요일 7교시)" },
+      { k: "members", label: "참여 학생", type: "text", ph: "예) 20301 김귤, 20305 이한라" },
+      { k: "goal", label: "활동 목표", type: "textarea", ph: "이 활동으로 무엇을 배우고, 무엇을 만들고 싶나요?" },
+      { k: "tools", label: "사용할 도구", type: "checks", options: TOOLS },
+      { k: "schedule", label: "세부 일정", type: "table", cols: ["날짜", "활동 내용", "담당"], rows: 4 },
+      { k: "roles", label: "역할 분담", type: "table", cols: ["이름", "맡은 역할"], rows: 3 },
+      { k: "needs", label: "준비물·필요한 부품", type: "textarea", ph: "예) 아두이노 우노 4개, 서보모터 2개, 점퍼선" },
+      { k: "safety", label: "안전 수칙", type: "textarea", ph: "예) 전원을 끄고 회로를 바꾼다, 3D 프린터 노즐을 만지지 않는다" },
+      { k: "effect", label: "기대 효과", type: "textarea", ph: "이 활동을 마치면 무엇이 좋아질까요?" }
+    ]
+  },
+  report: {
+    name: "활동 보고서", icon: "📝", color: "#c7efc0", titleLabel: "활동명",
+    about: "활동을 마친 뒤 한 일과 결과, 배운 점을 기록해요.",
+    sections: [
+      { k: "when", label: "활동 날짜", type: "text", ph: "예) 2026. 12. 12. (토) 동아리 시간" },
+      { k: "members", label: "참여 학생", type: "text", ph: "예) 20301 김귤 외 4명" },
+      { k: "did", label: "활동 내용", type: "textarea", ph: "오늘 무엇을 했는지 순서대로 적어요." },
+      { k: "result", label: "결과물", type: "textarea", ph: "완성한 작품, 앱 링크, 틴커캐드 링크 등" },
+      { k: "good", label: "잘된 점 😊", type: "textarea" },
+      { k: "better", label: "아쉬운 점·다음에 고칠 점 🤔", type: "textarea" },
+      { k: "feel", label: "느낀 점·배운 점 ✨", type: "textarea" },
+      { k: "photos", label: "활동 사진", type: "images", max: 3 }
+    ]
+  },
+  project: {
+    name: "프로젝트 기획서", icon: "💡", color: "#ffe08a", titleLabel: "프로젝트 이름",
+    about: "만들고 싶은 앱·작품의 아이디어와 개발 계획을 세워요.",
+    sections: [
+      { k: "team", label: "팀 이름·팀원", type: "text", ph: "예) 귤코딩단 – 20301 김귤, 20302 박돌" },
+      { k: "problem", label: "해결하고 싶은 문제", type: "textarea", ph: "우리 학교·마을에서 불편한 점은 무엇인가요?" },
+      { k: "idea", label: "아이디어 설명", type: "textarea", ph: "어떤 앱·작품으로 문제를 해결할까요? 누가 쓰나요?" },
+      { k: "tools", label: "사용할 도구", type: "checks", options: TOOLS },
+      { k: "features", label: "주요 기능", type: "list", ph: "한 줄에 기능 하나씩 적어요\n예) 오늘 급식 보여 주기\n예) 알레르기 표시" },
+      { k: "steps", label: "개발 일정", type: "table", cols: ["단계", "기간", "할 일"], rows: 4, preset: [["아이디어·설계", "", ""], ["만들기", "", ""], ["시험·고치기", "", ""], ["발표", "", ""]] },
+      { k: "needs", label: "필요한 것", type: "textarea", ph: "부품, 자료, 선생님께 도움받을 것" },
+      { k: "effect", label: "기대 효과", type: "textarea" },
+      { k: "sketch", label: "아이디어 스케치 (사진)", type: "images", max: 2 }
+    ]
+  },
+  meeting: {
+    name: "회의록", icon: "🗣️", color: "#ffc9d9", titleLabel: "회의 주제",
+    about: "동아리 회의에서 나온 이야기와 결정한 일을 남겨요.",
+    sections: [
+      { k: "when", label: "회의 날짜·장소", type: "text", ph: "예) 2026. 12. 12. 정보실" },
+      { k: "who", label: "참석자", type: "text", ph: "예) 동아리 부원 12명, 지도교사" },
+      { k: "agenda", label: "안건", type: "list", ph: "한 줄에 하나씩\n예) 축제 부스 운영\n예) 3D 프린터 사용 순서" },
+      { k: "talk", label: "논의 내용", type: "textarea" },
+      { k: "decide", label: "결정 사항", type: "list", ph: "한 줄에 하나씩" },
+      { k: "todo", label: "다음 할 일", type: "table", cols: ["할 일", "담당", "기한"], rows: 3 }
+    ]
+  }
+};
+const DOC_STATUS = ["제출", "확인 완료"];
+const parseDoc = p => { try { return JSON.parse(p.desc || "{}"); } catch { return {}; } };
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+
+function renderDocs() {
+  const def = BOARDS.docs, all = state.posts.docs;
+  let h = `<div class="board-head"><div><h2>${def.icon} ${def.title}</h2><p>${def.desc}</p></div></div>`;
+  if (!canPost()) h += lockedBox("입장 코드를 넣으면 템플릿으로 문서를 쓸 수 있어요.");
+  h += `<div class="section-title">🗂 템플릿 고르기</div><div class="tpls">${Object.entries(TEMPLATES).map(([k, t]) => `
+    <div class="tpl" style="--tc:${t.color}">
+      <div class="band"><span>${t.icon}</span><b>${t.name}</b></div>
+      <p>${t.about}</p>
+      <div class="sec">${[t.titleLabel, ...t.sections.map(s => s.label.replace(/ [😊🤔✨]/u, ""))].slice(0, 5).join(" · ")} …</div>
+      ${canPost() ? `<button class="btn small primary go" data-act="write" data-tpl="${k}">✏️ 작성하기${LS.get("draft-" + k, null) ? " (이어 쓰기)" : ""}</button>` : ""}
+    </div>`).join("")}</div>`;
+  h += `<div class="section-title">📚 제출된 문서</div>`;
+  if (all == null) { $("#area").innerHTML = h + `<div class="empty"><div class="big">⏳</div><b>불러오는 중…</b></div>`; return; }
+  let posts = all;
+  const cats = [...new Set(all.map(p => p.category).filter(Boolean))];
+  const f = state.filter.docs || "전체";
+  if (cats.length > 1) h += `<div class="chips">${["전체", ...cats].map(c => `<button class="chip ${c === f ? "on" : ""}" data-act="filter" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>`;
+  if (f !== "전체") posts = all.filter(p => p.category === f);
+  if (!posts.length) h += `<div class="empty"><div class="big">📝</div><b>아직 제출된 문서가 없어요</b>위에서 템플릿을 골라 첫 문서를 써 보세요.</div>`;
+  else h += `<div class="grid">${posts.map(docCard).join("")}</div>`;
+  $("#area").innerHTML = h;
+}
+function tplOf(p) { return Object.values(TEMPLATES).find(t => t.name === p.category) || TEMPLATES.report; }
+function docCard(p) {
+  const t = tplOf(p), ok = p.status === "확인 완료";
+  return `<article class="card doc-card" style="--tc:${t.color}">
+    <button class="cover" data-act="viewdoc" data-id="${p.id}"><span>${t.icon}</span><b>${t.name}</b>${ok ? `<span class="stamp" style="margin-left:auto;font-size:12px">확인<br>완료</span>` : ""}</button>
+    <div class="body">
+      <span><span class="tag ${ok ? "s2" : "s0"}">${ok ? "✅ 확인 완료" : "📮 제출"}</span>${p.caption ? ` <span class="tag task">💌 선생님 한마디</span>` : ""}</span>
+      <h3>${esc(p.title)}</h3><p class="by">✍️ ${esc(p.author)} · ${esc(p.parts || fmtDay(p.createdAt))}</p>
+      <div class="actions"><button class="btn small primary" data-act="viewdoc" data-id="${p.id}">📖 읽기</button>${likeBtn(p)}${delBtn(p)}</div>
+    </div></article>`;
+}
+
+/* 문서 작성 창 */
+const docDlg = $("#docDlg"), docForm = $("#docForm");
+let docCtx = null, docPending = [], draftTimer;
+function secHTML(s, v) {
+  const head = `<div class="lb2">${esc(s.label)}</div>`;
+  if (s.type === "text") return `<div class="dsec">${head}<input type="text" name="${s.k}" maxlength="200" placeholder="${esc(s.ph || "")}" value="${esc(v || "")}"></div>`;
+  if (s.type === "textarea" || s.type === "list") return `<div class="dsec">${head}${s.type === "list" ? `<p class="hint2">한 줄에 하나씩 적으면 목록으로 정리돼요</p>` : ""}<textarea name="${s.k}" maxlength="2000" placeholder="${esc(s.ph || "")}">${esc(Array.isArray(v) ? v.join("\n") : v || "")}</textarea></div>`;
+  if (s.type === "checks") return `<div class="dsec">${head}<div class="checks">${s.options.map(o => `<label><input type="checkbox" name="${s.k}" value="${esc(o)}" ${(v || []).includes(o) ? "checked" : ""} hidden>${esc(o)}</label>`).join("")}</div></div>`;
+  if (s.type === "table") {
+    const rows = v && v.length ? v : (s.preset || Array.from({ length: s.rows }, () => s.cols.map(() => "")));
+    return `<div class="dsec">${head}<table class="tbl" data-k="${s.k}"><thead><tr>${s.cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(r => rowHTML(s, r)).join("")}</tbody></table>
+      <button type="button" class="btn small" data-addrow="${s.k}">＋ 줄 추가</button></div>`;
+  }
+  if (s.type === "images") return `<div class="dsec">${head}<p class="hint2">최대 ${s.max}장 · 사진은 자동으로 크기를 줄여요${docCtx?.post?.images?.length ? " · 새 사진을 고르면 기존 사진과 바뀌어요" : ""}</p>
+      <div class="pick"><label class="btn small orange">📸 찍기<input type="file" accept="image/*" capture="environment" data-dpick hidden></label>
+      <label class="btn small">🖼️ 고르기<input type="file" accept="image/*" multiple data-dpick hidden></label></div>
+      <div class="previews" id="dPreviews" style="margin-top:8px">${(docCtx?.post?.images || []).map(src => `<div><img src="${src}" alt=""></div>`).join("")}</div></div>`;
+  return "";
+}
+function rowHTML(s, r) { return `<tr>${s.cols.map((c, i) => `<td><input type="text" maxlength="120" value="${esc(r[i] || "")}" aria-label="${esc(c)}"></td>`).join("")}</tr>`; }
+
+function openDocEditor(tplKey, post) {
+  const t = TEMPLATES[tplKey]; if (!t) return;
+  docCtx = { tplKey, post }; docPending = [];
+  const draft = post ? null : LS.get("draft-" + tplKey, null);
+  const src = post ? { title: post.title, author: post.author, date: post.parts, values: parseDoc(post) } : draft || { title: "", author: LS.get("author", ""), date: today(), values: {} };
+  docForm.innerHTML = `
+    <div class="dlg-head"><h3>${t.icon} ${t.name} ${post ? "고치기" : "쓰기"}</h3><button type="button" class="xbtn" data-dclose aria-label="닫기">✕</button></div>
+    <div class="dlg-body" style="padding-left:62px">
+      <input class="doc-title" name="title" maxlength="60" placeholder="${t.titleLabel}을(를) 적어요" value="${esc(src.title)}" aria-label="${t.titleLabel}">
+      <div class="doc-meta"><label>✍️ 작성자 <input name="author" maxlength="40" placeholder="학번 이름" value="${esc(src.author)}"></label>
+        <label>📅 작성일 <input name="date" type="date" value="${esc(src.date || today())}"></label></div>
+      ${t.sections.map(s => secHTML(s, src.values[s.k])).join("")}
+    </div>
+    <div class="dlg-foot"><span class="saved" id="savedNote">${post ? "" : draft ? "💾 임시 저장한 내용을 불러왔어요" : "💾 쓰는 동안 자동으로 임시 저장돼요"}</span>
+      ${post ? "" : `<button type="button" class="btn" data-dclear>처음부터</button>`}
+      <button class="btn primary" type="submit" id="docSubmit">${post ? "고친 내용 저장" : "📮 제출하기"}</button></div>`;
+  docDlg.showModal();
+}
+function collectDoc() {
+  const t = TEMPLATES[docCtx.tplKey], fd = new FormData(docForm), values = {};
+  for (const s of t.sections) {
+    if (s.type === "text" || s.type === "textarea") values[s.k] = String(fd.get(s.k) || "").trim();
+    else if (s.type === "list") values[s.k] = String(fd.get(s.k) || "").split("\n").map(x => x.trim()).filter(Boolean);
+    else if (s.type === "checks") values[s.k] = fd.getAll(s.k);
+    else if (s.type === "table") values[s.k] = [...docForm.querySelectorAll(`table[data-k="${s.k}"] tbody tr`)]
+      .map(tr => [...tr.querySelectorAll("input")].map(i => i.value.trim())).filter(r => r.some(Boolean));
+  }
+  return { title: String(fd.get("title") || "").trim(), author: String(fd.get("author") || "").trim(), date: String(fd.get("date") || ""), values };
+}
+docForm.addEventListener("input", () => {
+  if (!docCtx || docCtx.post) return;
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(() => { LS.set("draft-" + docCtx.tplKey, collectDoc()); const n = $("#savedNote"); if (n) n.textContent = `💾 ${fmtTime(Date.now())} 임시 저장됨`; }, 600);
+});
+docForm.addEventListener("click", async e => {
+  if (e.target.closest("[data-dclose]")) { docDlg.close(); renderBoard(); }
+  const add = e.target.closest("[data-addrow]");
+  if (add) { const s = TEMPLATES[docCtx.tplKey].sections.find(x => x.k === add.dataset.addrow); docForm.querySelector(`table[data-k="${s.k}"] tbody`).insertAdjacentHTML("beforeend", rowHTML(s, [])); }
+  if (e.target.closest("[data-dclear]") && await ask("임시 저장한 내용을 지우고 처음부터 쓸까요?")) { LS.del("draft-" + docCtx.tplKey); openDocEditor(docCtx.tplKey); }
+});
+docForm.addEventListener("change", e => {
+  if (!e.target.matches("[data-dpick]")) return;
+  const max = TEMPLATES[docCtx.tplKey].sections.find(s => s.type === "images")?.max || 1;
+  for (const f of e.target.files) if (f.type.startsWith("image/") && docPending.length < max) docPending.push({ file: f, url: URL.createObjectURL(f) });
+  e.target.value = "";
+  $("#dPreviews").innerHTML = docPending.map((x, i) => `<div><img src="${x.url}" alt=""><button type="button" data-drm="${i}">✕</button></div>`).join("");
+});
+docForm.addEventListener("click", e => {
+  const rm = e.target.closest("[data-drm]"); if (!rm) return;
+  const [x] = docPending.splice(+rm.dataset.drm, 1); URL.revokeObjectURL(x.url);
+  $("#dPreviews").innerHTML = docPending.map((x, i) => `<div><img src="${x.url}" alt=""><button type="button" data-drm="${i}">✕</button></div>`).join("");
+});
+docDlg.addEventListener("cancel", e => { e.preventDefault(); docDlg.close(); renderBoard(); });
+docForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  const t = TEMPLATES[docCtx.tplKey], d = collectDoc();
+  if (!d.title) return toast(`${t.titleLabel}을(를) 적어 주세요`);
+  if (!d.author) return toast("작성자를 적어 주세요");
+  const btn = $("#docSubmit"); btn.disabled = true; btn.textContent = "저장하는 중…";
+  try {
+    let images = docCtx.post?.images || [];
+    if (docPending.length) { images = []; for (const x of docPending) images.push(await compress(x.file, Math.floor(600000 / docPending.length), 1400)); }
+    const desc = JSON.stringify(d.values);
+    if (desc.length > 200000) throw new Error("글이 너무 길어요");
+    if (docCtx.post) await store.update(docCtx.post, { title: d.title, desc, images });
+    else {
+      const p = { board: "docs", id: uid(), title: d.title, author: d.author, category: t.name, link: "", parts: d.date, status: "제출", desc, caption: "", images, likes: 0, createdAt: Date.now(), batch: "" };
+      await store.add(p); mine.add(p.id); LS.set("mine", [...mine]); LS.set("author", d.author); LS.del("draft-" + docCtx.tplKey);
+    }
+    docPending.forEach(x => URL.revokeObjectURL(x.url)); docPending = [];
+    docDlg.close(); toast(docCtx.post ? "고친 내용을 저장했어요 ✏️" : "제출했어요! 📮");
+  } catch (err) { console.error(err); toast("저장하지 못했어요: " + (err.message || err)); btn.disabled = false; btn.textContent = "다시 시도"; }
+});
+
+/* 문서 읽기 */
+function viewDoc(p) {
+  const t = tplOf(p), v = parseDoc(p), ok = p.status === "확인 완료", teacher = state.role === "teacher";
+  const canEdit = !ok && (mine.has(p.id) || teacher);
+  const body = t.sections.map(s => {
+    const x = v[s.k];
+    if (s.type === "images") return p.images?.length ? `<section><h4>${esc(s.label)}</h4><div class="imgs">${p.images.map(src => `<img src="${src}" alt="">`).join("")}</div></section>` : "";
+    if (x == null || (Array.isArray(x) ? !x.length : !String(x).trim())) return "";
+    let inner;
+    if (s.type === "table") inner = `<table><thead><tr>${s.cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${x.map(r => `<tr>${s.cols.map((c, i) => `<td>${esc(r[i] || "")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    else if (s.type === "list") inner = `<ul style="margin:0;padding-left:20px;line-height:1.8">${x.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`;
+    else if (s.type === "checks") inner = `<div class="checks">${x.map(i => `<label style="background:var(--yellow);border-color:#f0c23b;cursor:default">${esc(i)}</label>`).join("")}</div>`;
+    else inner = `<p>${esc(x)}</p>`;
+    return `<section><h4>${esc(s.label)}</h4>${inner}</section>`;
+  }).join("");
+  lbItems = [];
+  lb.innerHTML = `<button class="close no-print" data-lb="x" aria-label="닫기">✕</button>
+    <article class="docview" style="--tc:${t.color}">
+      ${ok ? `<span class="stamp">참 잘했어요<br>확인 완료</span>` : ""}
+      <span class="dtag">${t.icon} ${t.name}</span>
+      <h2>${esc(p.title)}</h2>
+      <div class="dmeta">✍️ ${esc(p.author)} · 📅 ${esc(p.parts || fmtDay(p.createdAt))} · ${ok ? "✅ 확인 완료" : "📮 제출"}</div>
+      ${body || `<p style="color:var(--muted)">작성된 내용이 없어요.</p>`}
+      ${p.caption ? `<div class="fb"><b>💌 선생님 한마디</b><p style="margin:6px 0 0;white-space:pre-wrap">${esc(p.caption)}</p></div>` : ""}
+      ${teacher && !ok ? `<div class="fb no-print"><b>💌 선생님 한마디 남기고 확인하기</b><textarea id="fbText" maxlength="300" placeholder="칭찬이나 보완할 점을 적어 주세요 (선택)"></textarea></div>` : ""}
+      <div class="dbar no-print">
+        <button class="btn small" data-dact="print">🖨 인쇄·PDF 저장</button>
+        ${canEdit ? `<button class="btn small" data-dact="edit" data-id="${p.id}">✏️ 고치기</button>` : ""}
+        ${teacher && !ok ? `<button class="btn small pink" data-dact="confirm" data-id="${p.id}">✅ 확인 완료</button>` : ""}
+        ${teacher && ok ? `<button class="btn small" data-dact="reopen" data-id="${p.id}">↩️ 확인 취소</button>` : ""}
+      </div>
+    </article>`;
+  lb.hidden = false; document.body.style.overflow = "hidden";
+}
+lb.addEventListener("click", async e => {
+  const el = e.target.closest("[data-dact]"); if (!el) return;
+  const p = el.dataset.id ? findPost(el.dataset.id) : null, a = el.dataset.dact;
+  if (a === "print") { try { window.print(); } catch { toast("인쇄는 GitHub 주소에서 열었을 때 쓸 수 있어요"); } }
+  else if (a === "edit" && p) { closeLb(); openDocEditor(Object.keys(TEMPLATES).find(k => TEMPLATES[k].name === p.category) || "report", p); }
+  else if ((a === "confirm" || a === "reopen") && p) {
+    const fields = a === "confirm" ? { status: "확인 완료", caption: ($("#fbText")?.value || "").trim() } : { status: "제출" };
+    try { await store.update(p, fields); toast(a === "confirm" ? "확인 도장 꾹! ✅" : "확인을 취소했어요"); viewDoc({ ...p, ...fields }); }
+    catch (err) { console.error(err); toast("바꾸지 못했어요 (선생님 구글 로그인 필요)"); }
+  }
+});
 
 /* ---------- 채팅(자료방) ---------- */
 let chatOpenExtra = false, chatImg = null;
@@ -867,6 +1176,8 @@ $("#area").addEventListener("click", async e => {
     catch (err) { console.error(err); toast("삭제 권한이 없어요 (선생님 구글 로그인 필요)"); }
   }
   else if (act === "sim" && p) openSim(p);
+  else if (act === "write") openDocEditor(el.dataset.tpl);
+  else if (act === "viewdoc" && p) viewDoc(p);
   else if (act === "extra") { chatOpenExtra = !chatOpenExtra; $("#composer")?.classList.toggle("open", chatOpenExtra); }
   else if (act === "jump") { const m = document.getElementById("m-" + el.dataset.id); if (m) { m.scrollIntoView({ behavior: "smooth", block: "center" }); m.animate([{ transform: "scale(1)" }, { transform: "scale(1.04)" }, { transform: "scale(1)" }], { duration: 600 }); } }
   else if (act === "status" && p) {
@@ -986,7 +1297,6 @@ form.addEventListener("submit", async e => {
 });
 
 /* ================= 사진 크게 보기 / 시뮬레이션 ================= */
-const lb = $("#lb"); let lbItems = [], lbI = 0;
 function openLightbox(items, i) {
   lbItems = items.filter(x => x.src); lbI = Math.max(0, i); if (!lbItems.length) return;
   drawLb(); lb.hidden = false; document.body.style.overflow = "hidden";
