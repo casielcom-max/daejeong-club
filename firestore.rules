@@ -1,0 +1,26 @@
+rules_version = '2';
+// 대정중학교 정보동아리 게시판 - Firestore 보안 규칙
+// ⚠️ 아래 '선생님구글메일@gmail.com'을 선생님 구글 계정으로 바꾸세요.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isTeacher() {
+      return request.auth != null
+        && request.auth.token.email in ['선생님구글메일@gmail.com'];
+    }
+    match /posts/{id} {
+      allow read: if true;
+
+      allow create: if request.resource.data.board in ['apps','tinker','model3d','pc','activity','chat']
+        && request.resource.data.keys().hasOnly(['board','title','author','category','link','parts','status','desc','caption','images','likes','createdAt','batch'])
+        && request.resource.data.likes == 0
+        && request.resource.data.images.size() <= 6;
+
+      // 좋아요는 누구나 +1만, 3D 출력 상태는 선생님만
+      allow update: if (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
+                        && request.resource.data.likes == resource.data.likes + 1)
+                    || (isTeacher() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']));
+
+      allow delete: if isTeacher();
+    }
+  }
+}

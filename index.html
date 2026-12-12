@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대정중학교 정보동아리 게시판</title>
+<meta name="claude:search" content="중학교 정보동아리용 귀여운 학급 게시판 웹사이트. 학생이 만든 앱, 틴커캐드 아두이노 회로와 3D 모델, 피지컬 컴퓨팅 작품 사진, 활동 사진을 올리고 수업 자료 채팅방에서 대화한다. 하늘과 운동장, 학교 건물이 그려진 파스텔톤 일러스트 화면에 둥근 손글씨 느낌 글꼴을 쓴다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jua@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/gowun-dodum@5/index.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏫</text></svg>">
+
+<!-- ============================================================
+     ⚙️ 설정 — 이 부분만 고치면 됩니다 (자세한 방법은 README.md)
+     ============================================================ -->
+<script>
+window.CONFIG = {
+  schoolName: "대정중학교",
+  clubName: "정보동아리",
+
+  // 입장 코드 (꼭 바꿔서 쓰세요!)
+  studentCode: "1234",   // 학생: 글·사진 올리기
+  teacherCode: "9999",   // 선생님: 올리기 + 모든 게시물 삭제
+
+  // 온라인 공유(모든 학생이 같은 게시판을 보게 하기)를 쓰려면
+  // Firebase 설정값을 넣으세요. null이면 '체험 모드'(이 기기에만 저장)로 동작합니다.
+  firebase: null
+  /* 예시:
+  firebase: {
+    apiKey: "AIza....",
+    authDomain: "daejeong-club.firebaseapp.com",
+    projectId: "daejeong-club",
+    appId: "1:123:web:abc"
+  }
+  */
+};
+</script>
+
+<style>
+html{color-scheme:light}
+:root{
+  --g900:#245a33; --g700:#3e8e4f; --g500:#6cc07a; --g100:#e3f6e0;
+  --ink:#3a3340; --muted:#8a7f8f; --line:#f0e4ea; --bg:#fff8f1;
+  --orange:#ff9f43; --pink:#ff8fb1; --pink100:#ffe4ee; --yellow:#ffd966; --sky:#bfe7f7; --purple:#b49cff;
+  --r:24px; --pop:0 5px 0 rgba(58,51,64,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg) radial-gradient(#ffe3ec 1.4px,transparent 1.6px) 0 0/22px 22px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.cute,h1,h2,h3,.btn,.tab,.chip,.tag,.eyebrow,.mode,.like,.del,.scroll-cue,.section-title,.step b,.who b,.uploader b,.empty b,.field>span,.dlg-head h3,.bubble .name{font-family:"Jua","Gowun Dodum",sans-serif;font-weight:400}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:clamp(560px,74vh,720px);overflow:hidden;background:linear-gradient(#b9e4f6,#e6f6f4)}
+.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-inner{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:40px 28px 0}
+.eyebrow{display:inline-block;color:#fff;background:var(--pink);margin:0 0 10px;font-size:16px;padding:5px 14px;border-radius:999px;box-shadow:var(--pop);transform:rotate(-2deg)}
+.hero h1{font-size:clamp(50px,8vw,96px);line-height:1;color:var(--g900);margin:0 0 22px;letter-spacing:-.01em;
+  -webkit-text-stroke:0;text-shadow:4px 4px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,6px 8px 0 rgba(36,90,51,.18)}
+.hero h1 .bounce{display:inline-block;animation:boing 2.4s ease-in-out infinite}
+.hero h1 .bounce:nth-child(2){animation-delay:.15s}.hero h1 .bounce:nth-child(3){animation-delay:.3s}.hero h1 .bounce:nth-child(4){animation-delay:.45s}
+.hero h1 .bounce:nth-child(5){animation-delay:.6s}.hero h1 .bounce:nth-child(6){animation-delay:.75s}.hero h1 .bounce:nth-child(7){animation-delay:.9s}
+@keyframes boing{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-10px)}90%{transform:translateY(2px)}}
+.entry{background:#fff;border:3px solid #ffd1df;border-radius:22px;padding:18px 20px;width:min(390px,100%);box-shadow:0 8px 0 #ffd1df,0 18px 30px rgba(255,143,177,.18)}
+.entry h2{font-size:16px;margin:0 0 10px;color:var(--g900)}
+.entry-row{display:flex;gap:8px}
+.entry input{flex:1;min-width:0;border:2.5px solid #c7e8be;border-radius:14px;padding:10px 12px;background:#fbfff8;outline:none;letter-spacing:.12em}
+.entry input:focus{border-color:var(--g500)}
+.entry p{font-size:12.5px;color:var(--muted);margin:12px 0 0;line-height:1.6}
+.entry.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.who{display:flex;align-items:center;gap:12px}
+.who .ava{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:var(--pink100)}
+.who b{display:block;font-size:17px}
+.who span{font-size:12.5px;color:var(--muted)}
+.mode{position:absolute;z-index:3;top:14px;right:16px;background:#fff;border-radius:999px;padding:6px 13px;font-size:13px;color:var(--g900);box-shadow:var(--pop)}
+.scroll-cue{display:inline-block;margin-top:16px;font-size:15px;color:var(--g900);text-decoration:none;background:var(--yellow);padding:7px 15px;border-radius:999px;box-shadow:var(--pop);animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(4px)}}
+
+/* scene animation */
+.cloud{animation:drift 38s ease-in-out infinite alternate}
+.cloud.c2{animation-duration:52s}.cloud.c3{animation-duration:44s;animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translateX(70px)}}
+.flag{transform-box:fill-box;transform-origin:left center;animation:wave 2.2s ease-in-out infinite}
+@keyframes wave{50%{transform:skewY(-6deg) scaleX(.92)}}
+.drone{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(30px,-12px)}}
+.prop{transform-box:fill-box;transform-origin:center;animation:spin .25s linear infinite}
+@keyframes spin{to{transform:scaleX(-1)}}
+.bit{animation:rise 7s ease-in infinite;opacity:0}
+@keyframes rise{0%{opacity:0;transform:translateY(20px)}20%{opacity:.9}100%{opacity:0;transform:translateY(-70px)}}
+.kid{animation:hop 1.6s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-3px)}}
+.robot{animation:roll 9s ease-in-out infinite alternate}
+@keyframes roll{to{transform:translateX(120px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ---------- TABS ---------- */
+.tabs-wrap{position:sticky;top:0;z-index:20;background:rgba(255,248,241,.95);backdrop-filter:blur(8px);border-bottom:3px dashed #ffd1df}
+.tabs{max-width:1240px;margin:0 auto;padding:12px 20px 14px;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:0;background:#fff;border-radius:999px;padding:9px 16px 9px 10px;cursor:pointer;font-size:16px;display:flex;gap:7px;align-items:center;box-shadow:var(--pop);transition:transform .15s}
+.tab:hover{transform:translateY(-2px) rotate(-1deg)}
+.tab .ic{font-size:19px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--tc,#eee)}
+.tab[aria-selected="true"]{background:var(--tc,#3e8e4f);color:#3a3340;box-shadow:0 5px 0 rgba(58,51,64,.2)}
+.tab[aria-selected="true"] .ic{background:#fff}
+
+/* ---------- BOARD ---------- */
+main{max-width:1240px;margin:0 auto;padding:28px 20px 70px;min-height:60vh}
+.board-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.board-head>div:first-child{flex:1;min-width:240px}
+.board-head h2{margin:0 0 4px;font-size:30px;color:var(--g900)}
+.board-head p{margin:0;color:var(--muted);font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:16px;padding:10px 17px;font-size:16px;cursor:pointer;text-decoration:none;white-space:nowrap;background:#fff;box-shadow:inset 0 0 0 2px var(--line),var(--pop);transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.primary{background:var(--g700);color:#fff;box-shadow:0 5px 0 var(--g900)}
+.btn.orange{background:var(--orange);color:#fff;box-shadow:0 5px 0 #d97b1f}
+.btn.pink{background:var(--pink);color:#fff;box-shadow:0 5px 0 #e0688e}
+.btn.small{padding:7px 13px;font-size:14.5px;border-radius:13px}
+.btn:disabled{opacity:.6;cursor:wait}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.chip{border:0;background:#fff;box-shadow:inset 0 0 0 2px var(--line);border-radius:999px;padding:6px 14px;font-size:14.5px;cursor:pointer}
+.chip.on{background:var(--yellow);box-shadow:inset 0 0 0 2px #f0c23b}
+.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--g100);color:var(--g900)}
+.tag.task{background:#fff0d6;color:#a65a00}
+.tag.s0{background:#eaf1ff;color:#3559b8}.tag.s1{background:#fff3c4;color:#8a6500}.tag.s2{background:#e3f6e0;color:#2a7a3a}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;border:3px solid #fff;box-shadow:0 6px 0 rgba(58,51,64,.08),0 10px 24px rgba(255,143,177,.12);display:flex;flex-direction:column;transition:transform .2s}
+.card:hover{transform:translateY(-4px) rotate(-.4deg)}
+.card .thumb{aspect-ratio:16/10;background:#f7f0f4;position:relative;overflow:hidden;cursor:pointer;border:0;padding:0;display:block;width:100%;border-radius:20px 20px 0 0}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{width:100%;height:100%;display:grid;place-items:center;font-size:54px}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:2px 0 0;font-size:20px}
+.by{margin:0;font-size:13.5px;color:var(--muted)}
+.desc{margin:2px 0 0;font-size:14.5px;line-height:1.6;color:#4d4552;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.parts{font-size:13px;color:#5d5462;background:#fbf6ee;border-radius:12px;padding:6px 10px;margin:2px 0 0}
+.actions{display:flex;gap:6px;align-items:center;margin-top:auto;padding-top:10px;flex-wrap:wrap}
+.like,.del{border:0;background:#fff1f5;border-radius:999px;padding:6px 11px;cursor:pointer;font-size:14px}
+.like.on{background:#ffd9e5;color:#d63f6e}
+.del{background:transparent;color:#bdb2bf;margin-left:auto}
+.del:hover{color:#e35d6a}
+.count{position:absolute;right:10px;bottom:10px;background:rgba(58,51,64,.65);color:#fff;font-size:12.5px;padding:3px 9px;border-radius:999px}
+.play{position:absolute;left:10px;bottom:10px;background:#fff;color:var(--g900);font-size:13.5px;padding:5px 11px;border-radius:999px;font-family:Jua,sans-serif;box-shadow:var(--pop)}
+
+.masonry{columns:4 240px;column-gap:18px}
+.masonry>.card{break-inside:avoid;margin-bottom:18px}
+.masonry .thumb{aspect-ratio:auto}
+.masonry .thumb img{height:auto}
+
+/* activity */
+.uploader{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,#fff1dc,#ffe0ea);border:3px dashed #ffb8cc;border-radius:var(--r);padding:20px 22px;margin-bottom:26px}
+.uploader .t{flex:1;min-width:220px}
+.uploader b{display:block;font-size:21px;margin-bottom:3px}
+.uploader span{font-size:14px;color:#9a6a6f}
+.uploader .btn{font-size:18px;padding:14px 22px}
+.locked{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff;border:2.5px dashed #e8d6df;border-radius:var(--r);padding:14px 20px;margin-bottom:24px;color:var(--muted);font-size:14.5px}
+.day{margin:0 0 26px}
+.day h3{font-size:18px;margin:0 0 10px;color:var(--g900);display:flex;gap:8px;align-items:center}
+.day h3 small{color:var(--muted);font-size:14px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.photo{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#f3ecef;cursor:pointer;border:4px solid #fff;box-shadow:var(--pop)}
+.photo:nth-child(3n+1){transform:rotate(-1.2deg)}.photo:nth-child(3n+2){transform:rotate(1deg)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.photo:hover img{transform:scale(1.05)}
+.photo .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55));text-align:left}
+.photo .x{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;cursor:pointer;font-size:13px}
+
+/* guide */
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 22px}
+.step{background:#fff;border-radius:20px;padding:14px 16px;box-shadow:var(--pop);font-size:14px;line-height:1.55}
+.step b{display:flex;gap:8px;align-items:center;font-size:16.5px;margin-bottom:4px;color:var(--g900)}
+.step .n{width:24px;height:24px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:13px}
+.section-title{font-size:19px;margin:6px 0 12px;display:flex;align-items:center;gap:8px;color:var(--g900)}
+
+.empty{text-align:center;padding:52px 20px;background:#fff;border-radius:var(--r);color:var(--muted);box-shadow:var(--pop)}
+.empty .big{font-size:58px;display:inline-block;animation:boing 2.4s infinite}
+.empty b{display:block;color:var(--ink);font-size:20px;margin:8px 0 4px}
+
+/* chat */
+.chat{background:#fff;border-radius:var(--r);box-shadow:0 6px 0 rgba(58,51,64,.08);display:flex;flex-direction:column;height:min(70vh,680px);overflow:hidden;border:3px solid #fff}
+.pins{background:#fff9e3;border-bottom:2.5px dashed #f3dc8f;padding:10px 14px;display:flex;gap:8px;overflow-x:auto;flex:0 0 auto}
+.pins .pl{font-family:Jua,sans-serif;color:#8a6500;white-space:nowrap;align-self:center}
+.pin{flex:0 0 auto;max-width:260px;background:#fff;border-radius:14px;padding:7px 11px;font-size:13.5px;box-shadow:0 3px 0 rgba(0,0,0,.06);cursor:pointer;border:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msgs{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px;background:#fdfbff radial-gradient(#efe8ff 1.2px,transparent 1.4px) 0 0/20px 20px}
+.msg{display:flex;gap:8px;align-items:flex-end;max-width:82%}
+.msg .av{width:34px;height:34px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-size:17px;background:var(--pink100)}
+.msg.me{margin-left:auto;flex-direction:row-reverse}
+.bubble{background:#fff;border-radius:18px 18px 18px 6px;padding:8px 12px;box-shadow:0 3px 0 rgba(58,51,64,.07);font-size:15px;line-height:1.55;white-space:pre-wrap;word-break:break-word;position:relative}
+.msg.me .bubble{background:#dff5d8;border-radius:18px 18px 6px 18px}
+.msg.res .bubble{background:#fff4c8;border:2px solid #f3d36b}
+.bubble .name{display:block;font-size:13px;color:var(--g900);margin-bottom:2px}
+.bubble .name .tag{font-size:11px;padding:1px 7px;margin-left:4px}
+.bubble a.lnk{display:inline-block;margin-top:5px;background:#fff;border:2px solid #d6e8ff;border-radius:12px;padding:4px 10px;font-size:13.5px;color:#2d5fb5;text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bubble img{display:block;max-width:220px;max-height:220px;border-radius:12px;margin-top:6px;cursor:pointer}
+.msg .meta{font-size:11px;color:var(--muted);white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:2px}
+.msg .meta button{border:0;background:none;color:#c9bfcb;cursor:pointer;font-size:12px;padding:0}
+.composer{border-top:2.5px dashed var(--line);padding:10px;display:flex;flex-direction:column;gap:8px;background:#fff;flex:0 0 auto}
+.composer .row{display:flex;gap:8px;align-items:center}
+.composer input[type=text],.composer input[type=url]{border:2.5px solid #eadff0;border-radius:14px;padding:9px 12px;outline:none;min-width:0;background:#fffdfb}
+.composer input:focus{border-color:var(--purple)}
+.composer .nm{width:110px}
+.composer .tx{flex:1}
+.composer .icon{width:42px;height:42px;border-radius:50%;border:0;background:#f6f0ff;cursor:pointer;font-size:18px;flex:0 0 auto;display:grid;place-items:center}
+.composer .extra{display:none;gap:8px;align-items:center;flex-wrap:wrap}
+.composer.open .extra{display:flex}
+.composer .extra input[type=url]{flex:1;min-width:180px}
+.composer .chk{font-size:13.5px;display:flex;gap:5px;align-items:center;font-family:Jua,sans-serif;color:#8a6500}
+.composer .imgp{font-size:13px;color:var(--muted)}
+
+/* ---------- DIALOG ---------- */
+dialog{border:0;border-radius:26px;padding:0;width:min(560px,94vw);max-height:92vh;box-shadow:0 10px 0 #ffd1df,0 30px 80px rgba(0,0,0,.2)}
+dialog::backdrop{background:rgba(58,51,64,.4)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px 6px}
+.dlg-head h3{margin:0;font-size:22px;color:var(--g900)}
+#ask{width:min(380px,92vw)}#ask .dlg-head{padding:24px 22px 4px}#ask h3{font-size:19px;line-height:1.4}
+.xbtn{border:0;background:#fff1f5;width:36px;height:36px;border-radius:50%;cursor:pointer}
+.dlg-body{padding:8px 22px;display:flex;flex-direction:column;gap:14px;overflow:auto;max-height:calc(92vh - 140px)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field>span{font-size:15.5px;color:#4d4552}
+.field input,.field select,.field textarea{border:2.5px solid var(--line);border-radius:14px;padding:10px 12px;background:#fffdfb;outline:none;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pink)}
+.field textarea{min-height:90px;resize:vertical}
+.field .hint{font-size:12.5px;color:var(--muted);font-family:"Gowun Dodum",sans-serif}
+.pick{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.previews{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.previews div{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#eee}
+.previews img{width:100%;height:100%;object-fit:cover}
+.previews button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:11px;cursor:pointer}
+.dlg-foot{display:flex;justify-content:flex-end;gap:8px;padding:14px 22px 22px}
+
+/* ---------- LIGHTBOX / VIEWER ---------- */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(40,30,45,.9);display:flex;align-items:center;justify-content:center;padding:20px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lb img{max-width:100%;max-height:78vh;border-radius:18px;object-fit:contain;border:5px solid #fff}
+.lb figcaption{color:#f3ecf5;font-size:15px;text-align:center;line-height:1.6;max-width:720px;white-space:pre-line}
+.lb figcaption b{color:#fff;font-size:18px;font-family:Jua,sans-serif;font-weight:400}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:28px;cursor:pointer}
+.lb .prev{left:16px}.lb .next{right:16px}
+.lb .close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:18px;cursor:pointer}
+.viewer{width:min(1100px,100%);display:flex;flex-direction:column;gap:10px}
+.viewer iframe{width:100%;aspect-ratio:16/10;max-height:76vh;border:0;border-radius:18px;background:#fff}
+.viewer .vbar{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;flex-wrap:wrap}
+.viewer .vbar b{font-size:19px;font-family:Jua,sans-serif;font-weight:400}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#3a3340;color:#fff;padding:12px 20px;border-radius:999px;font-size:15px;font-family:Jua,sans-serif;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:24px 20px 40px}
+
+@media (max-width:760px){
+  .hero{height:auto;min-height:0;display:flex;flex-direction:column}
+  .hero-inner{padding:54px 18px 6px;width:100%}
+  .scene{position:relative;order:2;height:270px;margin-top:-30px}
+  .mode{font-size:11.5px}
+  .board-head h2{font-size:25px}
+  .uploader .btn{flex:1}
+  .composer .nm{width:84px}
+  .msg{max-width:92%}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="mode" id="mode">💾 체험 모드</div>
+  <svg class="scene" id="scene" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6e2f6"/><stop offset="1" stop-color="#e8f7f2"/></linearGradient>
+      <radialGradient id="sunGlow"><stop offset="0" stop-color="#ffe9a3" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a3" stop-opacity="0"/></radialGradient>
+      <g id="cloudShape"><circle cx="0" cy="0" r="26"/><circle cx="30" cy="-12" r="32"/><circle cx="66" cy="-2" r="26"/><circle cx="92" cy="8" r="18"/><rect x="-20" y="0" width="128" height="26" rx="13"/></g>
+    </defs>
+    <rect width="1440" height="640" fill="url(#sky)"/>
+    <circle cx="820" cy="118" r="90" fill="url(#sunGlow)"/>
+    <circle cx="820" cy="118" r="40" fill="#ffd257"/>
+    <g fill="#fff">
+      <use href="#cloudShape" class="cloud" transform="translate(110 92)"/>
+      <use href="#cloudShape" class="cloud c2" transform="translate(560 58) scale(.8)"/>
+      <use href="#cloudShape" class="cloud c3" transform="translate(1010 120) scale(1.1)"/>
+      <use href="#cloudShape" class="cloud c2" transform="translate(1310 50) scale(.75)"/>
+    </g>
+    <g font-family="Jua, monospace" fill="#4c9a4f">
+      <text class="bit" x="760" y="210" font-size="18" style="animation-delay:0s">&lt;/&gt;</text>
+      <text class="bit" x="880" y="220" font-size="15" style="animation-delay:1.8s">01</text>
+      <text class="bit" x="700" y="240" font-size="15" style="animation-delay:3.4s">{ }</text>
+      <text class="bit" x="930" y="250" font-size="14" style="animation-delay:5s">if</text>
+    </g>
+    <!-- 한라산 & 산방산 -->
+    <path d="M330 345 C 470 250 590 196 720 188 C 850 196 980 255 1130 345 Z" fill="#a7cfc2" opacity=".85"/>
+    <path d="M690 196 Q720 182 752 196 L742 204 Q720 196 700 204 Z" fill="#e9f4ef"/>
+    <path d="M40 360 C 60 250 110 222 160 222 C 215 222 262 255 282 360 Z" fill="#8dbea6"/>
+    <!-- 언덕 -->
+    <path d="M0 360 C 220 300 420 335 640 342 S 1060 300 1440 332 L1440 640 L0 640 Z" fill="#9fd47f"/>
+    <path d="M0 405 C 300 365 700 395 1000 383 S 1300 362 1440 382 V640 H0 Z" fill="#84c766"/>
+    <rect y="425" width="1440" height="215" fill="#6fbd51"/>
+    <g id="treesBack"></g>
+    <!-- 깃대 -->
+    <line x1="872" y1="250" x2="872" y2="428" stroke="#9aa49d" stroke-width="4"/>
+    <circle cx="872" cy="248" r="4" fill="#f2c94c"/>
+    <g class="flag"><rect x="874" y="254" width="50" height="30" fill="#2f8f4e"/><rect x="874" y="266" width="50" height="7" fill="#f2c94c"/></g>
+    <!-- 학교 건물 -->
+    <g id="school">
+      <rect x="922" y="300" width="398" height="128" fill="#fbf2d9"/>
+      <rect x="916" y="290" width="410" height="14" rx="3" fill="#d0573f"/>
+      <rect x="922" y="414" width="398" height="14" fill="#e8dcc0"/>
+      <g id="windows"></g>
+      <rect x="1078" y="226" width="86" height="202" fill="#fff6e1"/>
+      <polygon points="1066,230 1121,184 1176,230" fill="#c94b38"/>
+      <circle cx="1121" cy="262" r="21" fill="#fff" stroke="#2f4b3a" stroke-width="4"/>
+      <line x1="1121" y1="262" x2="1121" y2="248" stroke="#2f4b3a" stroke-width="3" stroke-linecap="round"/>
+      <line x1="1121" y1="262" x2="1131" y2="266" stroke="#2f4b3a" stroke-width="3" stroke-linecap="round"/>
+      <rect x="1083" y="294" width="76" height="20" rx="4" fill="#2f6b3a"/>
+      <text x="1121" y="308.5" text-anchor="middle" font-size="12" fill="#fff" font-family="Jua, sans-serif">대정중학교</text>
+      <rect x="1093" y="324" width="18" height="20" rx="2" fill="#a8d8ea"/><rect x="1131" y="324" width="18" height="20" rx="2" fill="#a8d8ea"/>
+      <rect x="1102" y="384" width="38" height="44" rx="19" fill="#2f6b3a"/>
+      <rect x="1080" y="424" width="82" height="8" fill="#d9ccb0"/>
+      <!-- 현관 차양 -->
+      <rect x="926" y="398" width="60" height="6" fill="#2f6b3a"/>
+    </g>
+    <!-- 놀이터 -->
+    <ellipse cx="270" cy="462" rx="150" ry="20" fill="#e9d8a6"/>
+    <g stroke="#3b6fb6" stroke-width="4" fill="none" stroke-linecap="round">
+      <path d="M170 462 L186 412 L252 412 L268 462"/>
+      <path d="M296 462 V420 H372 V462"/>
+    </g>
+    <g stroke="#7a8a80" stroke-width="1.5"><line x1="205" y1="414" x2="205" y2="444"/><line x1="232" y1="414" x2="232" y2="444"/></g>
+    <rect x="198" y="444" width="14" height="4" fill="#d0573f"/><rect x="225" y="444" width="14" height="4" fill="#f2c94c"/>
+    <g stroke="#3b6fb6" stroke-width="2.5"><line x1="311" y1="420" x2="311" y2="430"/><line x1="326" y1="420" x2="326" y2="430"/><line x1="341" y1="420" x2="341" y2="430"/><line x1="356" y1="420" x2="356" y2="430"/></g>
+    <line x1="388" y1="458" x2="436" y2="448" stroke="#f08c2a" stroke-width="5" stroke-linecap="round"/>
+    <polygon points="406,462 418,462 412,452" fill="#7a8a80"/>
+    <!-- 트랙 & 운동장 -->
+    <rect x="50" y="478" width="1340" height="240" rx="120" fill="#d46a49"/>
+    <rect x="66" y="486" width="1308" height="224" rx="112" fill="none" stroke="#f3d3c3" stroke-width="1.5"/>
+    <rect x="82" y="494" width="1276" height="208" rx="104" fill="none" stroke="#f3d3c3" stroke-width="1.5"/>
+    <rect x="112" y="506" width="1216" height="184" rx="92" fill="#62b54a"/>
+    <g fill="#6cbf52"><rect x="300" y="506" width="120" height="184"/><rect x="540" y="506" width="120" height="184"/><rect x="780" y="506" width="120" height="184"/><rect x="1020" y="506" width="120" height="184"/></g>
+    <rect x="190" y="528" width="1060" height="150" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/>
+    <line x1="720" y1="528" x2="720" y2="678" stroke="#fff" stroke-width="3" opacity=".9"/>
+    <circle cx="720" cy="600" r="38" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/>
+    <rect x="190" y="568" width="62" height="70" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/>
+    <rect x="1188" y="568" width="62" height="70" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/>
+    <!-- 코딩 로봇 -->
+    <g class="robot"><g transform="translate(470 590)">
+      <rect x="-16" y="-24" width="32" height="22" rx="6" fill="#f2f5f7" stroke="#34495e" stroke-width="2"/>
+      <circle cx="-6" cy="-13" r="3" fill="#2ecc71"/><circle cx="6" cy="-13" r="3" fill="#2ecc71"/>
+      <line x1="0" y1="-24" x2="0" y2="-32" stroke="#34495e" stroke-width="2"/><circle cx="0" cy="-34" r="3" fill="#e74c3c"/>
+      <circle cx="-10" cy="0" r="6" fill="#34495e"/><circle cx="10" cy="0" r="6" fill="#34495e"/>
+    </g></g>
+    <!-- 드론 -->
+    <g class="drone"><g transform="translate(560 300)">
+      <line x1="-26" y1="0" x2="26" y2="0" stroke="#34495e" stroke-width="3"/>
+      <rect x="-12" y="-5" width="24" height="12" rx="4" fill="#34495e"/>
+      <circle cx="0" cy="1" r="2.5" fill="#5dd0ff"/>
+      <ellipse class="prop" cx="-26" cy="-6" rx="13" ry="2.5" fill="#7f8c8d"/>
+      <ellipse class="prop" cx="26" cy="-6" rx="13" ry="2.5" fill="#7f8c8d"/>
+    </g></g>
+    <g id="front"></g>
+  </svg>
+
+  <div class="hero-inner">
+    <p class="eyebrow" id="eyebrow">제주 대정중학교 · 정보동아리</p>
+    <h1 class="cute"><span class="bounce">동</span><span class="bounce">아</span><span class="bounce">리</span> <span class="bounce">게</span><span class="bounce">시</span><span class="bounce">판</span></h1>
+    <div class="entry" id="entry"></div>
+    <a class="scroll-cue" href="#boards">게시판 보러 가기 ↓</a>
+  </div>
+</header>
+
+<div class="tabs-wrap" id="boards">
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+</div>
+<main id="area" aria-live="polite"></main>
+<footer id="foot"></footer>
+
+<dialog id="dlg"><form id="form" novalidate></form></dialog>
+<dialog id="ask"><div class="dlg-head"><h3 id="askMsg"></h3></div><div class="dlg-foot"><button type="button" class="btn" id="askNo">취소</button><button type="button" class="btn pink" id="askYes">삭제할래요</button></div></dialog>
+<div class="lb" id="lb" hidden></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+const C = window.CONFIG || {};
+const $ = s => document.querySelector(s);
+
+/* ================= 게시판 정의 ================= */
+const BOARDS = {
+  apps: {
+    icon: "📱", title: "우리가 만든 앱", newLabel: "앱 올리기",
+    desc: "동아리 친구들이 직접 만든 앱과 웹페이지를 소개하고 실행해 봐요.",
+    filter: true,
+    fields: [
+      { name: "title", label: "앱 이름", required: true, max: 40, placeholder: "예) 대정 급식 알리미" },
+      { name: "author", label: "만든 사람", required: true, max: 40, placeholder: "학번 이름 또는 팀 이름", remember: true },
+      { name: "category", label: "만든 도구", type: "select", options: ["웹앱 (HTML·JS)", "앱 인벤터", "엔트리", "스크래치", "파이썬", "기타"] },
+      { name: "link", label: "앱 주소 (링크)", type: "url", placeholder: "https://", hint: "GitHub Pages, 엔트리·스크래치 공유 링크 등" },
+      { name: "desc", label: "앱 소개", type: "textarea", max: 400, placeholder: "어떤 문제를 해결하는 앱인가요? 어떻게 쓰나요?" },
+      { name: "images", label: "대표 화면", type: "images", max: 1 }
+    ]
+  },
+  tinker: {
+    icon: "⚡", title: "틴커캐드 아두이노 실습", newLabel: "회로 올리기",
+    desc: "틴커캐드(Tinkercad Circuits)에서 만든 아두이노 회로를 공유하고, 바로 시뮬레이션해 봐요.",
+    filter: true,
+    fields: [
+      { name: "category", label: "종류", type: "select", options: ["학생 작품", "선생님 과제"], teacherDefault: "선생님 과제" },
+      { name: "title", label: "회로 이름", required: true, max: 40, placeholder: "예) 신호등 만들기, 초음파 거리 측정기" },
+      { name: "author", label: "만든 사람", required: true, max: 40, placeholder: "학번 이름", remember: true },
+      { name: "link", label: "틴커캐드 공유 링크", type: "url", required: true, placeholder: "https://www.tinkercad.com/things/...", hint: "틴커캐드에서 공유 → 링크 복사 (공개 설정이 '공용'이어야 다른 친구도 볼 수 있어요)" },
+      { name: "parts", label: "사용한 부품", max: 120, placeholder: "예) 아두이노 우노, LED 3개, 저항 220Ω, 브레드보드" },
+      { name: "desc", label: "설명 / 코드 핵심", type: "textarea", max: 600, placeholder: "어떻게 동작하나요? 어려웠던 점은?" },
+      { name: "images", label: "회로 캡처 (선택)", type: "images", max: 1 }
+    ]
+  },
+  model3d: {
+    icon: "🧊", title: "3D 모델링", newLabel: "모델 올리기", embedTool: "3D 디자인",
+    desc: "3D 프린터로 뽑기 전에 틴커캐드에서 모델링하고, 친구들과 돌려 보며 확인해요.",
+    filter: true, statusField: true,
+    fields: [
+      { name: "title", label: "모델 이름", required: true, max: 40, placeholder: "예) 이름표 키링, 스마트폰 거치대" },
+      { name: "author", label: "만든 사람", required: true, max: 40, placeholder: "학번 이름", remember: true },
+      { name: "status", label: "진행 상태", type: "select", options: ["모델링 중", "출력 대기", "출력 완료"] },
+      { name: "link", label: "틴커캐드 3D 공유 링크", type: "url", required: true, placeholder: "https://www.tinkercad.com/things/...", hint: "공개 설정을 '공용'으로 바꾼 뒤 공유 → 링크 복사" },
+      { name: "parts", label: "크기 (가로×세로×높이 mm)", max: 40, placeholder: "예) 50 × 30 × 5 mm" },
+      { name: "desc", label: "설명", type: "textarea", max: 400, placeholder: "무엇에 쓰는 물건인가요? 출력할 때 주의할 점은?" },
+      { name: "images", label: "모델·출력물 사진 (선택)", type: "images", max: 3 }
+    ]
+  },
+  pc: {
+    icon: "🔌", title: "피지컬 컴퓨팅 사진첩", newLabel: "작품 올리기",
+    desc: "마이크로비트, 아두이노, 로봇으로 만든 실제 작품 사진을 모아요.",
+    filter: true,
+    fields: [
+      { name: "title", label: "작품 이름", required: true, max: 40, placeholder: "예) 스마트 화분" },
+      { name: "author", label: "만든 사람", required: true, max: 40, placeholder: "학번 이름 또는 팀 이름", remember: true },
+      { name: "category", label: "사용한 보드", type: "select", options: ["마이크로비트", "아두이노", "햄스터 로봇", "라즈베리 파이", "기타"] },
+      { name: "desc", label: "작품 설명", type: "textarea", max: 400, placeholder: "센서는 무엇을 썼나요? 어떻게 동작하나요?" },
+      { name: "images", label: "작품 사진", type: "images", max: 6, required: true }
+    ]
+  },
+  activity: {
+    icon: "📸", title: "활동 사진", newLabel: "활동 사진 올리기",
+    desc: "동아리 활동 모습을 휴대폰으로 찍어서 바로 올려요.",
+    split: true,
+    fields: [
+      { name: "caption", label: "한 줄 설명 (선택)", max: 60, placeholder: "예) 드론 코딩 첫 비행 성공!" },
+      { name: "images", label: "사진", type: "images", max: 10, required: true }
+    ]
+  },
+  chat: {
+    icon: "💬", title: "정보 수업 자료방", newLabel: "메시지",
+    desc: "수업 자료와 링크를 나누고, 궁금한 건 바로 물어봐요. 📌 선생님이 고정한 자료는 맨 위에 모여요.",
+    fields: []
+  }
+};
+const ORDER = ["apps", "tinker", "model3d", "pc", "activity", "chat"];
+const TAB_COLORS = { apps: "#bfe3ff", tinker: "#ffe08a", model3d: "#d8ccff", pc: "#c7efc0", activity: "#ffc9d9", chat: "#ffd8b5" };
+
+/* ================= 작은 도구들 ================= */
+const store_ = (s) => ({
+  get(k, d) { try { const v = s.getItem("djc-" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { s.setItem("djc-" + k, JSON.stringify(v)); } catch {} },
+  del(k) { try { s.removeItem("djc-" + k); } catch {} }
+});
+const LS = store_(safe(() => localStorage));
+const SS = store_(safe(() => sessionStorage));
+function safe(f) { try { return f() || mem(); } catch { return mem(); } }
+function mem() { const m = {}; return { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => (m[k] = v), removeItem: k => delete m[k] }; }
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safeUrl = u => { try { const x = new URL(String(u).trim()); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch { return ""; } };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const fmtDay = t => new Date(t).toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric", weekday: "short" });
+const fmtTime = t => new Date(t).toLocaleTimeString("ko-KR", { hour: "numeric", minute: "2-digit" });
+const hue = s => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
+function tinkerEmbed(link) {
+  const m = String(link).match(/tinkercad\.com\/(?:things|embed)\/([A-Za-z0-9]+)/);
+  return m ? `https://www.tinkercad.com/embed/${m[1]}?editbtn=1` : "";
+}
+
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+/* 사진 줄이기 (휴대폰 사진 5MB → 수백 KB) */
+function loadImage(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file); const img = new Image();
+    img.onload = () => { res(img); setTimeout(() => URL.revokeObjectURL(url), 1000); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("사진을 읽을 수 없어요 (JPG·PNG로 올려 주세요)")); };
+    img.src = url;
+  });
+}
+async function compress(file, maxBytes, maxDim = 1600) {
+  const img = await loadImage(file);
+  let dim = maxDim, q = 0.82, out = "";
+  for (let i = 0; i < 10; i++) {
+    const s = Math.min(1, dim / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(img.naturalWidth * s)); c.height = Math.max(1, Math.round(img.naturalHeight * s));
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    out = c.toDataURL("image/jpeg", q);
+    if (out.length * 0.75 <= maxBytes) break;
+    if (q > 0.56) q -= 0.1; else dim = Math.round(dim * 0.8);
+  }
+  return out;
+}
+
+/* ================= 저장소: 체험 모드(이 기기) ================= */
+function makeLocalStore() {
+  const listeners = {}; const memPosts = []; let useMem = typeof indexedDB === "undefined"; let dbp;
+  const open = () => dbp ??= new Promise((res, rej) => {
+    const r = indexedDB.open("daejeong-info-club", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("posts", { keyPath: "id" }).createIndex("board", "board");
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+  const run = (mode, fn) => open().then(db => new Promise((res, rej) => {
+    const t = db.transaction("posts", mode); const r = fn(t.objectStore("posts"));
+    t.oncomplete = () => res(r && r.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error);
+  }));
+  async function list(board) {
+    if (!useMem) { try { return await run("readonly", s => s.index("board").getAll(board)); } catch (e) { console.warn(e); useMem = true; } }
+    return memPosts.filter(p => p.board === board);
+  }
+  async function notify(board) { const posts = await list(board); (listeners[board] || []).forEach(cb => cb(posts)); }
+  async function put(p) {
+    if (!useMem) {
+      try { await run("readwrite", s => s.put(p)); return; }
+      catch (e) { if (e && e.name === "QuotaExceededError") throw new Error("기기 저장 공간이 가득 찼어요"); useMem = true; }
+    }
+    const i = memPosts.findIndex(x => x.id === p.id); if (i >= 0) memPosts[i] = p; else memPosts.push(p);
+  }
+  return {
+    remote: false,
+    subscribe(board, cb) { (listeners[board] ??= []).push(cb); list(board).then(cb); return () => { listeners[board] = listeners[board].filter(f => f !== cb); }; },
+    async add(p) { await put(p); notify(p.board); },
+    async remove(p) {
+      if (!useMem) { try { await run("readwrite", s => s.delete(p.id)); } catch (e) { console.warn(e); } }
+      const i = memPosts.findIndex(x => x.id === p.id); if (i >= 0) memPosts.splice(i, 1);
+      notify(p.board);
+    },
+    async like(p) { await put({ ...p, likes: (p.likes || 0) + 1 }); notify(p.board); },
+    async setStatus(p, status) { await put({ ...p, status }); notify(p.board); }
+  };
+}
+
+/* ================= 저장소: 온라인 공유(Firebase) ================= */
+async function makeFirebaseStore(cfg) {
+  const base = "https://www.gstatic.com/firebasejs/10.12.2/";
+  const [{ initializeApp }, fs, au] = await Promise.all([
+    import(base + "firebase-app.js"), import(base + "firebase-firestore.js"), import(base + "firebase-auth.js")
+  ]);
+  const app = initializeApp(cfg); const db = fs.getFirestore(app); const auth = au.getAuth(app);
+  const col = fs.collection(db, "posts");
+  return {
+    remote: true,
+    subscribe(board, cb) {
+      return fs.onSnapshot(fs.query(col, fs.where("board", "==", board)),
+        snap => cb(snap.docs.map(d => ({ id: d.id, ...d.data() }))),
+        err => { console.error(err); toast("게시물을 불러오지 못했어요"); });
+    },
+    async add(p) { const { id, ...rest } = p; await fs.setDoc(fs.doc(col, id), rest); },
+    async remove(p) { await fs.deleteDoc(fs.doc(col, p.id)); },
+    async like(p) { await fs.updateDoc(fs.doc(col, p.id), { likes: fs.increment(1) }); },
+    async setStatus(p, status) { await fs.updateDoc(fs.doc(col, p.id), { status }); },
+    async signInTeacher() { const r = await au.signInWithPopup(auth, new au.GoogleAuthProvider()); return r.user.email; },
+    async signOut() { try { await au.signOut(auth); } catch {} }
+  };
+}
+
+/* ================= 상태 ================= */
+const state = { role: SS.get("role", null), board: "apps", posts: {}, filter: {}, unsub: null };
+const mine = new Set(LS.get("mine", []));
+const liked = new Set(LS.get("liked", []));
+let store;
+
+/* ================= 입장 ================= */
+function renderEntry() {
+  const el = $("#entry");
+  if (!state.role) {
+    el.innerHTML = `
+      <h2>받은 입장 코드를 넣어 주세요</h2>
+      <form class="entry-row" id="enterForm">
+        <input id="code" type="password" inputmode="numeric" autocomplete="off" placeholder="입장 코드" aria-label="입장 코드">
+        <button class="btn primary" type="submit">들어가기</button>
+      </form>
+      <p>코드가 없어도 게시판은 구경할 수 있어요. 코드를 넣으면 학생은 글·사진을 올리고, 선생님은 게시물을 관리할 수 있어요.</p>`;
+    $("#enterForm").onsubmit = e => { e.preventDefault(); enter($("#code").value); };
+  } else {
+    const t = state.role === "teacher";
+    el.innerHTML = `
+      <div class="who">
+        <div class="ava">${t ? "🧑‍🏫" : "🧑‍💻"}</div>
+        <div style="flex:1"><b>${t ? "선생님" : "동아리 학생"}으로 들어왔어요</b>
+        <span>${t ? "모든 게시물을 올리고 지울 수 있어요" : "앱·회로·사진을 자유롭게 올려 보세요!"}</span></div>
+        <button class="btn small" id="leave">나가기</button>
+      </div>`;
+    $("#leave").onclick = async () => { state.role = null; SS.del("role"); if (store.signOut) await store.signOut(); renderEntry(); renderBoard(); };
+  }
+}
+async function enter(code) {
+  code = String(code).trim();
+  let role = null;
+  if (code && code === String(C.teacherCode)) role = "teacher";
+  else if (code && code === String(C.studentCode)) role = "student";
+  if (!role) {
+    const el = $("#entry"); el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+    toast("입장 코드가 맞지 않아요"); return;
+  }
+  if (role === "teacher" && store.remote) {
+    try { const em = await store.signInTeacher(); toast(em + " 계정으로 로그인했어요"); }
+    catch (e) { console.warn(e); toast("구글 로그인을 하지 않으면 삭제가 안 될 수 있어요"); }
+  }
+  state.role = role; SS.set("role", role);
+  renderEntry(); renderBoard();
+  toast(role === "teacher" ? "선생님, 환영합니다! 🍊" : "환영해요! 🎉");
+}
+
+/* ================= 탭 ================= */
+function renderTabs() {
+  $("#tabs").innerHTML = ORDER.map(b => `
+    <button class="tab" role="tab" data-board="${b}" aria-selected="${b === state.board}" style="--tc:${TAB_COLORS[b]}">
+      <span class="ic">${BOARDS[b].icon}</span>${BOARDS[b].title}</button>`).join("");
+}
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-board]")?.dataset.board; if (b) selectBoard(b, true); });
+
+function selectBoard(b, push) {
+  if (!BOARDS[b]) b = "apps";
+  state.board = b; renderTabs();
+  if (push) history.replaceState(null, "", "#" + b);
+  if (state.unsub) state.unsub();
+  state.posts[b] ??= null; renderBoard();
+  state.unsub = store.subscribe(b, posts => {
+    state.posts[b] = posts.sort((x, y) => (y.createdAt || 0) - (x.createdAt || 0));
+    if (state.board === b) renderBoard();
+  });
+}
+
+/* ================= 게시판 그리기 ================= */
+const canPost = () => !!state.role;
+const canDelete = p => state.role === "teacher" || mine.has(p.id);
+const findPost = id => (state.posts[state.board] || []).find(p => p.id === id);
+
+function renderBoard() {
+  const b = state.board, def = BOARDS[b], all = state.posts[b];
+  if (b === "chat") return renderChat();
+  const isSim = b === "tinker" || b === "model3d";
+  let h = `<div class="board-head"><div><h2>${def.icon} ${def.title}</h2><p>${def.desc}</p></div>
+    ${isSim ? `<a class="btn" href="https://www.tinkercad.com/${b === "tinker" ? "circuits" : "3d-design"}" target="_blank" rel="noopener">🔗 틴커캐드 열기</a>` : ""}
+    ${canPost() && b !== "activity" ? `<button class="btn primary" data-act="new">＋ ${def.newLabel}</button>` : ""}</div>`;
+
+  if (b === "activity") h += canPost() ? `
+    <div class="uploader">
+      <div class="t"><b>오늘 활동, 바로 찍어서 올려요! 📷</b><span>휴대폰으로 찍은 사진은 자동으로 크기를 줄여서 올라가요.</span></div>
+      <label class="btn orange">📸 사진 찍기<input type="file" accept="image/*" capture="environment" data-up hidden></label>
+      <label class="btn">🖼️ 앨범에서 고르기<input type="file" accept="image/*" multiple data-up hidden></label>
+    </div>` : lockedBox("입장 코드를 넣으면 활동 사진을 찍어서 바로 올릴 수 있어요.");
+  else if (!canPost()) h += lockedBox(`입장 코드를 넣으면 ${def.newLabel.replace(" 올리기", "")}을(를) 올릴 수 있어요.`);
+
+  if (isSim) h += simGuide(b);
+
+  if (all === null || all === undefined) { $("#area").innerHTML = h + `<div class="empty"><div class="big">⏳</div><b>불러오는 중…</b></div>`; return; }
+
+  let posts = all;
+  const key = def.statusField ? "status" : "category";
+  if (def.filter && all.length) {
+    const cats = [...new Set(all.map(p => p[key]).filter(Boolean))];
+    const f = state.filter[b] || "전체";
+    if (cats.length > 1) h += `<div class="chips">${["전체", ...cats].map(c => `<button class="chip ${c === f ? "on" : ""}" data-act="filter" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>`;
+    if (f !== "전체") posts = all.filter(p => p[key] === f);
+  }
+
+  if (!posts.length) h += emptyBox(b);
+  else if (b === "apps") h += `<div class="grid">${posts.map(appCard).join("")}</div>`;
+  else if (b === "tinker") h += tinkerList(posts);
+  else if (b === "model3d") h += `<div class="grid">${posts.map(simCard).join("")}</div>`;
+  else if (b === "pc") h += `<div class="masonry">${posts.map(pcCard).join("")}</div>`;
+  else h += activityHTML(posts);
+  $("#area").innerHTML = h;
+}
+
+const lockedBox = msg => `<div class="locked"><span>🔒 ${msg}</span><a class="btn small pink" href="#top" data-act="focus">입장 코드 넣기</a></div>`;
+function emptyBox(b) {
+  const m = { apps: ["📱", "아직 올라온 앱이 없어요", "첫 번째 앱의 주인공이 되어 보세요!"],
+    tinker: ["⚡", "아직 올라온 회로가 없어요", "틴커캐드에서 만든 회로의 공유 링크를 올려 보세요."],
+    model3d: ["🧊", "아직 올라온 모델이 없어요", "출력하고 싶은 물건을 틴커캐드에서 먼저 만들어 보세요."],
+    pc: ["🔌", "아직 사진이 없어요", "만든 작품을 사진으로 남겨 보세요."],
+    activity: ["📸", "아직 활동 사진이 없어요", "오늘 활동 모습을 찍어서 올려 보세요."] }[b];
+  return `<div class="empty"><div class="big">${m[0]}</div><b>${m[1]}</b>${m[2]}</div>`;
+}
+function likeBtn(p) { const on = liked.has(p.id); return `<button class="like ${on ? "on" : ""}" data-act="like" data-id="${p.id}" aria-label="좋아요">${on ? "💖" : "🤍"} ${p.likes || 0}</button>`; }
+function delBtn(p) { return canDelete(p) ? `<button class="del" data-act="del" data-id="${p.id}" title="삭제">🗑 삭제</button>` : ""; }
+function placeholder(p, emoji) { const h = hue(p.title || p.id); return `<div class="ph" style="background:linear-gradient(135deg,hsl(${h} 90% 85%),hsl(${(h + 50) % 360} 85% 78%))">${emoji}</div>`; }
+
+function appCard(p) {
+  const link = safeUrl(p.link);
+  return `<article class="card">
+    <button class="thumb" data-act="open" data-id="${p.id}" aria-label="${esc(p.title)} 크게 보기">
+      ${p.images?.[0] ? `<img src="${p.images[0]}" alt="" loading="lazy">` : placeholder(p, "📱")}</button>
+    <div class="body">
+      ${p.category ? `<span><span class="tag">${esc(p.category)}</span></span>` : ""}
+      <h3>${esc(p.title)}</h3><p class="by">👩‍💻 ${esc(p.author)}</p>
+      ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
+      <div class="actions">
+        ${link ? `<a class="btn small primary" href="${esc(link)}" target="_blank" rel="noopener">▶ 앱 실행하기</a>` : ""}
+        ${likeBtn(p)}${delBtn(p)}</div>
+    </div></article>`;
+}
+
+function simGuide(b) {
+  const make = b === "tinker"
+    ? "틴커캐드 → 회로 → 새 회로에서 아두이노와 부품을 놓고 코드를 짜요."
+    : "틴커캐드 → 3D 디자인에서 도형을 쌓고 빼서 모델을 만들어요. 크기(mm)를 꼭 확인!";
+  return `<div class="guide">
+    <div class="step"><b><span class="n">1</span>${b === "tinker" ? "회로 만들기" : "모델링하기"}</b>${make}</div>
+    <div class="step"><b><span class="n">2</span>공개로 설정</b>디자인 속성(연필 아이콘)에서 공개 설정을 ‘공용’으로 바꿔요.</div>
+    <div class="step"><b><span class="n">3</span>링크 복사</b>오른쪽 위 ‘공유’ → 링크를 복사해요.</div>
+    <div class="step"><b><span class="n">4</span>여기에 올리기</b>${b === "tinker" ? "친구들이 게시판에서 바로 시뮬레이션해 볼 수 있어요." : "친구들이 3D로 돌려 보고, 선생님이 확인한 뒤 출력해요."}</div>
+  </div>`;
+}
+function tinkerList(posts) {
+  const tasks = posts.filter(p => p.category === "선생님 과제"), works = posts.filter(p => p.category !== "선생님 과제");
+  let h = "";
+  if (tasks.length) h += `<div class="section-title">📌 실습 과제</div><div class="grid" style="margin-bottom:26px">${tasks.map(simCard).join("")}</div>`;
+  if (works.length) h += `${tasks.length ? `<div class="section-title">🛠 친구들의 회로</div>` : ""}<div class="grid">${works.map(simCard).join("")}</div>`;
+  return h;
+}
+function simCard(p) {
+  const is3d = p.board === "model3d";
+  const task = p.category === "선생님 과제"; const link = safeUrl(p.link); const emb = tinkerEmbed(p.link);
+  const sIdx = ["모델링 중", "출력 대기", "출력 완료"].indexOf(p.status);
+  const tag = is3d ? `<span class="tag s${Math.max(0, sIdx)}">${["✏️", "⏳", "✅"][Math.max(0, sIdx)]} ${esc(p.status || "모델링 중")}</span>`
+    : `<span class="tag ${task ? "task" : ""}">${task ? "📌 선생님 과제" : "학생 작품"}</span>`;
+  return `<article class="card">
+    <button class="thumb" data-act="${emb ? "sim" : "open"}" data-id="${p.id}" aria-label="${esc(p.title)} 열기">
+      ${p.images?.[0] ? `<img src="${p.images[0]}" alt="" loading="lazy">` : placeholder(p, is3d ? "🧊" : "⚡")}
+      ${emb ? `<span class="play">${is3d ? "🔄 3D로 보기" : "▶ 시뮬레이션"}</span>` : ""}
+      ${p.images?.length > 1 ? `<span class="count">📷 ${p.images.length}</span>` : ""}</button>
+    <div class="body">
+      <span>${tag}</span>
+      <h3>${esc(p.title)}</h3><p class="by">${task ? "🧑‍🏫" : "👩‍💻"} ${esc(p.author)}</p>
+      ${p.parts ? `<p class="parts">${is3d ? "📏" : "🧩"} ${esc(p.parts)}</p>` : ""}
+      ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
+      <div class="actions">
+        ${emb ? `<button class="btn small primary" data-act="sim" data-id="${p.id}">${is3d ? "🔄 돌려 보기" : "▶ 여기서 보기"}</button>` : ""}
+        ${p.images?.length && emb ? `<button class="btn small" data-act="open" data-id="${p.id}">📷 사진</button>` : ""}
+        ${link ? `<a class="btn small" href="${esc(link)}" target="_blank" rel="noopener">${task ? "복사해서 시작" : "틴커캐드 ↗"}</a>` : ""}
+        ${state.role === "teacher" && is3d && sIdx < 2 ? `<button class="btn small orange" data-act="status" data-id="${p.id}">${sIdx <= 0 ? "⏳ 출력 대기로" : "✅ 출력 완료로"}</button>` : ""}
+        ${likeBtn(p)}${delBtn(p)}</div>
+    </div></article>`;
+}
+
+/* ---------- 채팅(자료방) ---------- */
+let chatOpenExtra = false, chatImg = null;
+function renderChat() {
+  const all = (state.posts.chat || []).slice().sort((x, y) => (x.createdAt || 0) - (y.createdAt || 0));
+  const pins = all.filter(p => p.category === "자료").reverse();
+  const box = $("#area").querySelector(".msgs");
+  const nearBottom = !box || box.scrollHeight - box.scrollTop - box.clientHeight < 120;
+  const focused = document.activeElement?.id;
+  const draft = { name: $("#cName")?.value, text: $("#cText")?.value, link: $("#cLink")?.value, pin: $("#cPin")?.checked };
+  let h = `<div class="board-head"><div><h2>💬 정보 수업 자료방</h2><p>${BOARDS.chat.desc}</p></div></div>
+  <div class="chat">
+    ${pins.length ? `<div class="pins"><span class="pl">📌 자료</span>${pins.map(p => `<button class="pin" data-act="jump" data-id="${p.id}">${esc((p.desc || "").split("\n")[0] || (p.link ? "🔗 링크" : "🖼 사진"))}</button>`).join("")}</div>` : ""}
+    <div class="msgs" id="msgs">
+      ${state.posts.chat == null ? `<div class="empty" style="box-shadow:none;background:none"><div class="big">⏳</div><b>불러오는 중…</b></div>`
+        : all.length ? all.map(chatMsg).join("") : `<div class="empty" style="box-shadow:none;background:none"><div class="big">💬</div><b>첫 메시지를 남겨 보세요!</b>수업 자료 링크나 궁금한 점을 올려요.</div>`}
+    </div>
+    ${canPost() ? `
+    <form class="composer ${chatOpenExtra ? "open" : ""}" id="composer">
+      <div class="extra">
+        <input type="url" id="cLink" placeholder="🔗 자료 링크 (https://…)">
+        <label class="btn small">🖼 사진<input type="file" accept="image/*" id="cImg" hidden></label>
+        <span class="imgp" id="cImgName">${chatImg ? "📎 " + esc(chatImg.name) : ""}</span>
+        ${state.role === "teacher" ? `<label class="chk"><input type="checkbox" id="cPin"> 📌 수업 자료로 고정</label>` : ""}
+      </div>
+      <div class="row">
+        <button type="button" class="icon" data-act="extra" title="링크·사진 붙이기">＋</button>
+        <input type="text" class="nm" id="cName" maxlength="20" placeholder="이름" value="${esc(state.role === "teacher" ? (LS.get("tname", "") || "선생님") : LS.get("author", ""))}">
+        <input type="text" class="tx" id="cText" maxlength="500" placeholder="메시지를 입력해요" autocomplete="off">
+        <button class="btn primary small" type="submit" id="cSend">보내기</button>
+      </div>
+    </form>` : `<div class="composer"><div class="locked" style="margin:0">🔒 입장 코드를 넣으면 채팅에 참여할 수 있어요.<a class="btn small pink" href="#top" data-act="focus">입장 코드 넣기</a></div></div>`}
+  </div>`;
+  $("#area").innerHTML = h;
+  if (draft.text) $("#cText").value = draft.text;
+  if (draft.link && $("#cLink")) $("#cLink").value = draft.link;
+  if (draft.name && $("#cName")) $("#cName").value = draft.name;
+  if (draft.pin && $("#cPin")) $("#cPin").checked = true;
+  const m = $("#msgs"); if (m && nearBottom) m.scrollTop = m.scrollHeight;
+  if (focused && /^c(Text|Name|Link)$/.test(focused)) { const f = document.getElementById(focused); if (f) { f.focus(); try { f.setSelectionRange(f.value.length, f.value.length); } catch {} } }
+  $("#composer")?.addEventListener("submit", sendChat);
+  $("#cImg")?.addEventListener("change", e => { chatImg = e.target.files[0] || null; $("#cImgName").textContent = chatImg ? "📎 " + chatImg.name : ""; });
+}
+function chatMsg(p) {
+  const me = mine.has(p.id), res = p.category === "자료", teacher = p.caption === "teacher";
+  const link = safeUrl(p.link);
+  return `<div class="msg ${me ? "me" : ""} ${res ? "res" : ""}" id="m-${p.id}">
+    <div class="av">${teacher ? "🧑‍🏫" : ["🐣", "🐰", "🐻", "🐱", "🐶", "🦊", "🐼", "🐸"][hue(p.author) % 8]}</div>
+    <div class="bubble"><span class="name">${esc(p.author)}${teacher ? `<span class="tag task">선생님</span>` : ""}${res ? `<span class="tag" style="background:#ffe9a8;color:#8a6500">📌 자료</span>` : ""}</span>${esc(p.desc)}${link ? `${p.desc ? "\n" : ""}<a class="lnk" href="${esc(link)}" target="_blank" rel="noopener">🔗 ${esc(link.replace(/^https?:\/\//, "").slice(0, 60))}</a>` : ""}${p.images?.[0] ? `<img src="${p.images[0]}" alt="첨부 사진" data-act="open" data-id="${p.id}">` : ""}</div>
+    <div class="meta">${fmtTime(p.createdAt)}${canDelete(p) ? `<button data-act="del" data-id="${p.id}" title="삭제">✕</button>` : ""}</div>
+  </div>`;
+}
+async function sendChat(e) {
+  e.preventDefault();
+  const name = $("#cName").value.trim(), text = $("#cText").value.trim(), link = ($("#cLink")?.value || "").trim();
+  if (!name) return toast("이름을 적어 주세요");
+  if (!text && !link && !chatImg) return;
+  const safe = link ? safeUrl(link) : "";
+  if (link && !safe) return toast("링크는 https:// 로 시작해야 해요");
+  const btn = $("#cSend"); btn.disabled = true;
+  try {
+    const p = { board: "chat", title: "", author: name, category: $("#cPin")?.checked ? "자료" : "", link: safe, parts: "", status: "", desc: text, caption: state.role === "teacher" ? "teacher" : "", images: [], likes: 0, createdAt: Date.now(), batch: "", id: uid() };
+    if (chatImg) p.images = [await compress(chatImg, 300000, 1400)];
+    if (state.role === "teacher") LS.set("tname", name); else LS.set("author", name);
+    mine.add(p.id); LS.set("mine", [...mine]);
+    $("#cText").value = ""; if ($("#cLink")) $("#cLink").value = ""; chatImg = null; if ($("#cPin")) $("#cPin").checked = false;
+    await store.add(p);
+    const m = $("#msgs"); if (m) m.scrollTop = m.scrollHeight;
+  } catch (err) { console.error(err); toast("보내지 못했어요: " + (err.message || err)); }
+  finally { const b = $("#cSend"); if (b) b.disabled = false; $("#cText")?.focus(); }
+}
+
+function pcCard(p) {
+  return `<article class="card">
+    <button class="thumb" data-act="open" data-id="${p.id}" aria-label="${esc(p.title)} 사진 보기">
+      <img src="${p.images?.[0] || ""}" alt="${esc(p.title)}" loading="lazy">
+      ${p.images?.length > 1 ? `<span class="count">📷 ${p.images.length}</span>` : ""}</button>
+    <div class="body">
+      ${p.category ? `<span><span class="tag">${esc(p.category)}</span></span>` : ""}
+      <h3>${esc(p.title)}</h3><p class="by">🛠 ${esc(p.author)}</p>
+      ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
+      <div class="actions">${likeBtn(p)}${delBtn(p)}</div>
+    </div></article>`;
+}
+
+function activityHTML(posts) {
+  const days = new Map();
+  posts.forEach(p => { const k = new Date(p.createdAt).toDateString(); if (!days.has(k)) days.set(k, []); days.get(k).push(p); });
+  return [...days.values()].map(list => `
+    <section class="day"><h3>📅 ${fmtDay(list[0].createdAt)} <small>${list.length}장</small></h3>
+      <div class="photos">${list.map(p => `
+        <div class="photo" role="button" tabindex="0" data-act="open" data-id="${p.id}">
+          <img src="${p.images?.[0] || ""}" alt="${esc(p.caption || "활동 사진")}" loading="lazy">
+          ${p.caption ? `<span class="cap">${esc(p.caption)}</span>` : ""}
+          ${canDelete(p) ? `<button class="x" data-act="del" data-id="${p.id}" title="삭제">✕</button>` : ""}
+        </div>`).join("")}</div></section>`).join("");
+}
+
+/* ================= 게시판 동작 ================= */
+$("#area").addEventListener("click", async e => {
+  const el = e.target.closest("[data-act]"); if (!el) return;
+  const act = el.dataset.act, p = el.dataset.id ? findPost(el.dataset.id) : null;
+  if (act === "new") openDialog(state.board);
+  else if (act === "focus") { setTimeout(() => $("#code")?.focus(), 400); }
+  else if (act === "filter") { state.filter[state.board] = el.dataset.v; renderBoard(); }
+  else if (act === "like" && p) {
+    if (liked.has(p.id)) return toast("이미 좋아요를 눌렀어요");
+    liked.add(p.id); LS.set("liked", [...liked]);
+    try { await store.like(p); } catch (err) { console.error(err); toast("좋아요를 누르지 못했어요"); }
+  }
+  else if (act === "del" && p) {
+    e.stopPropagation();
+    if (!await ask(`'${p.title || (p.board === "chat" ? "이 메시지" : p.caption) || "이 사진"}'을(를) 삭제할까요? 되돌릴 수 없어요.`)) return;
+    try { await store.remove(p); mine.delete(p.id); LS.set("mine", [...mine]); toast("삭제했어요"); }
+    catch (err) { console.error(err); toast("삭제 권한이 없어요 (선생님 구글 로그인 필요)"); }
+  }
+  else if (act === "sim" && p) openSim(p);
+  else if (act === "extra") { chatOpenExtra = !chatOpenExtra; $("#composer")?.classList.toggle("open", chatOpenExtra); }
+  else if (act === "jump") { const m = document.getElementById("m-" + el.dataset.id); if (m) { m.scrollIntoView({ behavior: "smooth", block: "center" }); m.animate([{ transform: "scale(1)" }, { transform: "scale(1.04)" }, { transform: "scale(1)" }], { duration: 600 }); } }
+  else if (act === "status" && p) {
+    const next = (p.status || "모델링 중") === "모델링 중" ? "출력 대기" : "출력 완료";
+    try { await store.setStatus(p, next); toast(next === "출력 완료" ? "출력 완료! 🎉" : "출력 대기 목록에 올렸어요"); }
+    catch (err) { console.error(err); toast("상태를 바꾸지 못했어요 (선생님 구글 로그인 필요)"); }
+  }
+  else if (act === "open" && p) {
+    if (state.board === "activity") {
+      const all = state.posts.activity || [];
+      openLightbox(all.map(x => ({ src: x.images[0], cap: `${x.caption ? `<b>${esc(x.caption)}</b>\n` : ""}${fmtDay(x.createdAt)} ${fmtTime(x.createdAt)}` })), all.indexOf(p));
+    } else {
+      const cap = `<b>${esc(p.title)}</b> · ${esc(p.author)}${p.desc ? "\n" + esc(p.desc) : ""}`;
+      if (p.images?.length) openLightbox(p.images.map(src => ({ src, cap })), 0);
+    }
+  }
+});
+$("#area").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches(".photo")) e.target.click(); });
+$("#area").addEventListener("change", e => {
+  if (e.target.matches("[data-up]")) { const files = [...e.target.files]; e.target.value = ""; if (files.length) openDialog("activity", files); }
+});
+
+function ask(msg) {
+  const d = $("#ask"); $("#askMsg").textContent = msg;
+  return new Promise(res => {
+    const done = v => { d.close(); $("#askYes").onclick = $("#askNo").onclick = d.oncancel = null; res(v); };
+    $("#askYes").onclick = () => done(true); $("#askNo").onclick = () => done(false);
+    d.oncancel = e => { e.preventDefault(); done(false); };
+    d.showModal();
+  });
+}
+
+/* ================= 글쓰기 창 ================= */
+const dlg = $("#dlg"), form = $("#form");
+let pending = [];
+function fieldHTML(f) {
+  const req = f.required ? " *" : "";
+  if (f.type === "images") return `<div class="field"><span>${f.label}${req} <span class="hint">· 최대 ${f.max}장</span></span>
+      <div class="pick">
+        <label class="btn small orange">📸 찍기<input type="file" accept="image/*" capture="environment" data-pick hidden></label>
+        <label class="btn small">🖼️ 고르기<input type="file" accept="image/*" ${f.max > 1 ? "multiple" : ""} data-pick hidden></label>
+      </div><div class="previews" id="previews"></div></div>`;
+  let val = f.remember ? LS.get("author", "") : "";
+  let ctl;
+  if (f.type === "select") {
+    const def = state.role === "teacher" && f.teacherDefault ? f.teacherDefault : f.options[0];
+    const opts = f.teacherDefault && state.role !== "teacher" ? f.options.filter(o => o !== f.teacherDefault) : f.options;
+    ctl = `<select name="${f.name}">${opts.map(o => `<option ${o === def ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+  } else if (f.type === "textarea") ctl = `<textarea name="${f.name}" maxlength="${f.max || 500}" placeholder="${esc(f.placeholder || "")}"></textarea>`;
+  else ctl = `<input name="${f.name}" type="${f.type === "url" ? "url" : "text"}" maxlength="${f.max || 200}" placeholder="${esc(f.placeholder || "")}" value="${esc(val)}" ${f.required ? "required" : ""}>`;
+  return `<label class="field"><span>${f.label}${req}</span>${ctl}${f.hint ? `<span class="hint">${esc(f.hint)}</span>` : ""}</label>`;
+}
+function openDialog(board, files = []) {
+  const def = BOARDS[board]; pending = []; form.dataset.board = board;
+  form.innerHTML = `<div class="dlg-head"><h3>${def.icon} ${def.newLabel}</h3><button type="button" class="xbtn" data-close aria-label="닫기">✕</button></div>
+    <div class="dlg-body">${def.fields.map(fieldHTML).join("")}</div>
+    <div class="dlg-foot"><button type="button" class="btn" data-close>취소</button><button class="btn primary" type="submit" id="submitBtn">올리기</button></div>`;
+  addFiles(files); dlg.showModal();
+  if (!files.length) form.querySelector("input:not([type=file]),select,textarea")?.focus();
+}
+function maxImages() { return BOARDS[form.dataset.board].fields.find(f => f.type === "images")?.max || 1; }
+function addFiles(files) {
+  const max = maxImages();
+  for (const file of files) {
+    if (!file.type.startsWith("image/")) continue;
+    if (max === 1) { pending.forEach(x => URL.revokeObjectURL(x.url)); pending = []; }
+    if (pending.length >= max) { toast(`사진은 최대 ${max}장까지예요`); break; }
+    pending.push({ file, url: URL.createObjectURL(file) });
+  }
+  const pv = $("#previews"); if (!pv) return;
+  pv.innerHTML = pending.map((x, i) => `<div><img src="${x.url}" alt=""><button type="button" data-rm="${i}" aria-label="빼기">✕</button></div>`).join("");
+}
+function closeDialog() { pending.forEach(x => URL.revokeObjectURL(x.url)); pending = []; dlg.close(); }
+form.addEventListener("click", e => {
+  if (e.target.closest("[data-close]")) closeDialog();
+  const rm = e.target.closest("[data-rm]");
+  if (rm) { const [x] = pending.splice(+rm.dataset.rm, 1); URL.revokeObjectURL(x.url); addFiles([]); }
+});
+form.addEventListener("change", e => { if (e.target.matches("[data-pick]")) { addFiles([...e.target.files]); e.target.value = ""; } });
+dlg.addEventListener("cancel", e => { e.preventDefault(); closeDialog(); });
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const board = form.dataset.board, def = BOARDS[board], fd = new FormData(form);
+  for (const f of def.fields) {
+    if (f.type === "images") { if (f.required && !pending.length) return toast("사진을 1장 이상 넣어 주세요"); continue; }
+    if (f.required && !String(fd.get(f.name) || "").trim()) return toast(`'${f.label}'을(를) 적어 주세요`);
+  }
+  const post = { board, title: "", author: "", category: "", link: "", parts: "", status: "", desc: "", caption: "", images: [], likes: 0, createdAt: Date.now(), batch: "" };
+  for (const f of def.fields) if (f.type !== "images") post[f.name] = String(fd.get(f.name) || "").trim();
+  if (post.link) {
+    post.link = safeUrl(post.link);
+    if (!post.link) return toast("링크는 https:// 로 시작해야 해요");
+    if ((board === "tinker" || board === "model3d") && !tinkerEmbed(post.link)) return toast("틴커캐드 공유 링크(tinkercad.com/things/...)를 넣어 주세요");
+  }
+  const btn = $("#submitBtn"); btn.disabled = true; btn.textContent = pending.length ? "사진 줄이는 중…" : "올리는 중…";
+  try {
+    if (def.split) {
+      post.batch = uid();
+      for (let i = 0; i < pending.length; i++) {
+        btn.textContent = `올리는 중… (${i + 1}/${pending.length})`;
+        const p = { ...post, id: uid(), createdAt: post.createdAt + i, images: [await compress(pending[i].file, 350000)] };
+        await store.add(p); mine.add(p.id);
+      }
+    } else {
+      const budget = Math.min(350000, Math.floor(850000 / Math.max(1, pending.length)));
+      for (const x of pending) post.images.push(await compress(x.file, budget));
+      post.id = uid(); await store.add(post); mine.add(post.id);
+    }
+    LS.set("mine", [...mine]);
+    if (post.author) LS.set("author", post.author);
+    closeDialog(); toast("올렸어요! 🎉");
+  } catch (err) {
+    console.error(err); toast("올리지 못했어요: " + (err.message || err));
+    btn.disabled = false; btn.textContent = "다시 올리기";
+  }
+});
+
+/* ================= 사진 크게 보기 / 시뮬레이션 ================= */
+const lb = $("#lb"); let lbItems = [], lbI = 0;
+function openLightbox(items, i) {
+  lbItems = items.filter(x => x.src); lbI = Math.max(0, i); if (!lbItems.length) return;
+  drawLb(); lb.hidden = false; document.body.style.overflow = "hidden";
+}
+function drawLb() {
+  const it = lbItems[lbI], many = lbItems.length > 1;
+  lb.innerHTML = `<button class="close" data-lb="x" aria-label="닫기">✕</button>
+    ${many ? `<button class="nav prev" data-lb="prev" aria-label="이전">‹</button><button class="nav next" data-lb="next" aria-label="다음">›</button>` : ""}
+    <figure><img src="${it.src}" alt=""><figcaption>${it.cap || ""}${many ? `\n<small>${lbI + 1} / ${lbItems.length}</small>` : ""}</figcaption></figure>`;
+}
+function openSim(p) {
+  const emb = tinkerEmbed(p.link); if (!emb) { window.open(safeUrl(p.link), "_blank", "noopener"); return; }
+  lbItems = [];
+  lb.innerHTML = `<button class="close" data-lb="x" aria-label="닫기">✕</button>
+    <div class="viewer"><div class="vbar"><b>${BOARDS[p.board]?.icon || "⚡"} ${esc(p.title)} <small style="font-weight:500;opacity:.8">· ${esc(p.author)}</small></b>
+      <a class="btn small" href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener">틴커캐드에서 열기 ↗</a></div>
+      <iframe src="${esc(emb)}" allowfullscreen loading="lazy" title="${esc(p.title)} 시뮬레이션"></iframe>
+      <div style="color:#cfd8cc;font-size:13px">${p.board === "model3d" ? "마우스로 끌어서 돌려 보고, 휠로 확대해 보세요." : "‘시뮬레이션 시작’을 눌러 보세요."} 화면이 안 보이면 작성자가 회로를 ‘공용’으로 공개했는지 확인해 주세요.</div></div>`;
+  lb.hidden = false; document.body.style.overflow = "hidden";
+}
+function closeLb() { lb.hidden = true; lb.innerHTML = ""; document.body.style.overflow = ""; }
+lb.addEventListener("click", e => {
+  const a = e.target.closest("[data-lb]")?.dataset.lb;
+  if (a === "x" || e.target === lb) closeLb();
+  else if (a === "prev") { lbI = (lbI - 1 + lbItems.length) % lbItems.length; drawLb(); }
+  else if (a === "next") { lbI = (lbI + 1) % lbItems.length; drawLb(); }
+});
+document.addEventListener("keydown", e => {
+  if (lb.hidden) return;
+  if (e.key === "Escape") closeLb();
+  if (lbItems.length > 1 && e.key === "ArrowLeft") { lbI = (lbI - 1 + lbItems.length) % lbItems.length; drawLb(); }
+  if (lbItems.length > 1 && e.key === "ArrowRight") { lbI = (lbI + 1) % lbItems.length; drawLb(); }
+});
+
+/* ================= 배경 그림 채우기 ================= */
+function buildScene() {
+  const NS = "http://www.w3.org/2000/svg";
+  const add = (parent, tag, attrs) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); parent.appendChild(el); return el; };
+  const win = $("#windows");
+  for (const y of [314, 346, 378]) {
+    for (let x = 936; x < 1066; x += 26) add(win, "rect", { x, y, width: 16, height: 19, rx: 2, fill: "#a8d8ea" });
+    for (let x = 1178; x < 1312; x += 26) add(win, "rect", { x, y, width: 16, height: 19, rx: 2, fill: "#a8d8ea" });
+  }
+  const tree = (g, x, y, s, c = ["#3f9a4a", "#52ad55", "#2f8540"]) => {
+    const t = add(g, "g", { transform: `translate(${x} ${y}) scale(${s})` });
+    add(t, "rect", { x: -4, y: -30, width: 8, height: 32, fill: "#8a5a3b" });
+    add(t, "circle", { cx: 0, cy: -58, r: 30, fill: c[0] });
+    add(t, "circle", { cx: -18, cy: -44, r: 20, fill: c[1] });
+    add(t, "circle", { cx: 18, cy: -42, r: 22, fill: c[2] });
+    return t;
+  };
+  const back = $("#treesBack");
+  [[28, 432, 1.1], [92, 438, .85], [470, 430, 1.05], [520, 420, 1.35], [585, 434, .9], [835, 432, .8], [1352, 432, 1.15], [1412, 422, 1]].forEach(a => tree(back, ...a));
+  // 귤나무
+  [[650, 450], [690, 455], [730, 450], [770, 455]].forEach(([x, y]) => {
+    const t = add(back, "g", { transform: `translate(${x} ${y})` });
+    add(t, "rect", { x: -2.5, y: -14, width: 5, height: 14, fill: "#8a5a3b" });
+    add(t, "circle", { cx: 0, cy: -26, r: 17, fill: "#2f7d3a" });
+    [[-8, -30], [6, -34], [9, -21], [-4, -18], [-11, -22], [1, -27]].forEach(([a, b]) => add(t, "circle", { cx: a, cy: b, r: 3, fill: "#ff9a1f" }));
+  });
+  // 돌하르방
+  const dh = add(back, "g", { transform: "translate(1340 448)" });
+  add(dh, "ellipse", { cx: 0, cy: -16, rx: 11, ry: 17, fill: "#7d8580" });
+  add(dh, "ellipse", { cx: 0, cy: -36, rx: 10, ry: 8, fill: "#6f7772" });
+  add(dh, "circle", { cx: -4, cy: -24, r: 2.2, fill: "#3d4440" }); add(dh, "circle", { cx: 4, cy: -24, r: 2.2, fill: "#3d4440" });
+  add(dh, "ellipse", { cx: 0, cy: -18, rx: 3, ry: 4, fill: "#5f6762" });
+  add(dh, "rect", { x: -9, y: -10, width: 18, height: 3, rx: 1.5, fill: "#5f6762" });
+  // 아이들
+  const front = $("#front");
+  const kids = [[300, 492, "#e74c3c"], [610, 488, "#3498db"], [940, 494, "#f1c40f"], [1260, 500, "#9b59b6"], [1330, 560, "#e67e22"],
+    [400, 610, "#1abc9c"], [760, 560, "#e74c3c"], [990, 640, "#3498db"], [180, 455, "#f39c12"], [340, 452, "#2ecc71"], [1080, 600, "#ecf0f1"]];
+  kids.forEach(([x, y, col], i) => {
+    const k = add(front, "g", { class: "kid", style: `animation-delay:${(i * .23) % 1.6}s` });
+    const g = add(k, "g", { transform: `translate(${x} ${y})` });
+    add(g, "line", { x1: -2, y1: -2, x2: -3, y2: 6, stroke: "#2c3e50", "stroke-width": 2 });
+    add(g, "line", { x1: 2, y1: -2, x2: 3, y2: 6, stroke: "#2c3e50", "stroke-width": 2 });
+    add(g, "rect", { x: -4.5, y: -13, width: 9, height: 12, rx: 3, fill: col });
+    add(g, "circle", { cx: 0, cy: -17, r: 4.5, fill: "#f2c9a0" });
+    add(g, "path", { d: "M-4.6 -18 A4.6 4.6 0 0 1 4.6 -18 Z", fill: "#2c2c2c" });
+  });
+  add(front, "circle", { cx: 772, cy: 566, r: 4, fill: "#fff", stroke: "#333", "stroke-width": 1 });
+}
+
+/* ================= 시작 ================= */
+async function init() {
+  document.title = `${C.schoolName || "대정중학교"} ${C.clubName || "정보동아리"} 게시판`;
+  $("#eyebrow").textContent = `제주 ${C.schoolName || "대정중학교"} · ${C.clubName || "정보동아리"}`;
+  $("#foot").textContent = `© ${new Date().getFullYear()} ${C.schoolName || "대정중학교"} ${C.clubName || "정보동아리"} · 우리가 만들고 함께 나누는 게시판 💚`;
+  buildScene();
+  if (C.firebase && C.firebase.apiKey) {
+    try { store = await makeFirebaseStore(C.firebase); $("#mode").textContent = "☁️ 온라인 공유 중"; }
+    catch (e) { console.error(e); toast("온라인 연결에 실패해서 체험 모드로 열었어요"); }
+  }
+  if (!store) { store = makeLocalStore(); $("#mode").textContent = "💾 체험 모드 · 이 기기에만 저장"; $("#mode").title = "README.md를 보고 Firebase를 연결하면 모든 학생이 같은 게시판을 함께 써요."; }
+  renderEntry();
+  selectBoard(location.hash.slice(1) || "apps", false);
+}
+init();
+</script>
+</body>
+</html>
